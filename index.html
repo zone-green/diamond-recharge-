@@ -8,7 +8,8 @@
 :root{--a1:#2fe27d;--a2:#9dffc0;--a3:#0f8a3f;--ar:47,226,125;--on:#04210f}
 :root[data-theme="blue"]{--a1:#3b82f6;--a2:#9cc7ff;--a3:#1d4ed8;--ar:59,130,246;--on:#fff}
 :root[data-theme="purple"]{--a1:#a855f7;--a2:#d8b4fe;--a3:#7e22ce;--ar:168,85,247;--on:#fff}
-:root[data-theme="yellow"]{--a1:#facc15;--a2:#fef08a;--a3:#ca8a04;--ar:250,204,21;--on:#211900}
+:root[data-theme="yellow"]{--a1:#facc15;--a2:#fde68a;--a3:#a16207;--ar:250,204,21;--on:#1a1200}
+:root[data-theme="red"]{--a1:#ef4444;--a2:#fca5a5;--a3:#b91c1c;--ar:239,68,68;--on:#fff}
 
 :root{--bg:#030504;--card:#0b1020;--text:#f4f6ff;--muted:#8a93b5;--line:#1c3470;--blue:#2f6bff;--cy:#4cc3ff;--gold:#fbbf24;--ok:#34d399;--bad:#f87171;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -402,9 +403,6 @@ nav .fab img{width:46px;height:46px;display:block}
 .sw3 button{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 6px;border-radius:12px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.12);font-weight:700;font-size:14px;color:#fff}
 .sw3 button i{width:16px;height:16px;border-radius:50%;display:block}
 .sw3 button.on{border-color:var(--a1);box-shadow:0 0 14px rgba(var(--ar),.5)}
-.theme-select{width:100%;margin-top:8px;padding:13px 14px;border-radius:13px;border:1px solid rgba(var(--ar),.38);background:#101713;color:#fff;font:600 15px system-ui;outline:none}
-.theme-select:focus{border-color:var(--a1);box-shadow:0 0 0 3px rgba(var(--ar),.16)}
-.theme-select option{background:#101713;color:#fff}
 #avm{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;padding:16px}
 #avm.on{display:flex}
 .avbox{width:100%;max-width:380px;padding:22px 20px;max-height:90vh;overflow:auto;position:relative}
@@ -413,7 +411,52 @@ nav .fab img{width:46px;height:46px;display:block}
 .avg button{background:none;border:2px solid transparent;border-radius:50%;padding:0;aspect-ratio:1;overflow:hidden}
 .avg button.on{border-color:var(--a1);box-shadow:0 0 14px rgba(var(--ar),.6)}
 .avg .avi{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ===== Selector de fotos y de tema (rediseño) ===== */
+.avbox{background:linear-gradient(180deg,rgba(var(--ar),.10),rgba(5,8,6,.96) 38%)!important;border-radius:24px}
+.avg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 16px}
+.avg button{position:relative;background:none;border:0;border-radius:50%;padding:0;aspect-ratio:1;transition:transform .15s}
+.avg button:active{transform:scale(.92)}
+.avg button .avi{width:100%;height:100%;display:block;border-radius:50%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+.avg button.on{box-shadow:0 0 0 3px var(--a1),0 0 18px rgba(var(--ar),.7)}
+.avg .ck{position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:var(--a1);color:var(--on);display:grid;place-items:center;border:2px solid #050806}
+.avg .ck .i{width:13px;height:13px;stroke-width:3}
+.upl{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border-radius:16px;background:rgba(255,255,255,.04);border:1.5px dashed rgba(var(--ar),.55);text-align:left}
+.upl .upi{width:42px;height:42px;border-radius:12px;background:rgba(var(--ar),.15);color:var(--a2);display:grid;place-items:center;flex:none}
+.upl b{display:block;font-size:19px}.upl .mut{font-size:12px}
+.lnk2{display:block;margin:14px auto 0;background:none;border:0;color:var(--muted);font-size:13px;font-weight:700}
+.thg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.tt{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 8px 12px;border-radius:16px;background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.12)}
+.tt .tp{display:block;position:relative;width:100%;height:70px;border-radius:12px;background:#040605;border:1.5px solid var(--c);box-shadow:0 0 14px var(--c),inset 0 0 12px rgba(0,0,0,.6)}
+.tt .tp i{position:absolute;left:9px;right:9px;top:10px;height:8px;border-radius:4px;background:var(--c);opacity:.85}
+.tt .tp b{position:absolute;left:9px;bottom:10px;width:46%;height:14px;border-radius:7px;background:var(--c)}
+.tt .tn{font-size:18px;color:#fff}
+.tt .tk{position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;background:var(--c);color:#111;display:none;place-items:center}
+.tt .tk .i{width:12px;height:12px;stroke-width:3}
+.tt.on{border-color:var(--c);box-shadow:0 0 0 1px var(--c)}.tt.on .tk{display:grid}
+.dotc{display:block;width:20px;height:20px;border-radius:50%;box-shadow:0 0 10px currentColor}
+
+.adm{display:inline-block;margin-top:5px;padding:2px 8px;border-radius:6px;background:rgba(var(--ar),.18);border:1px solid rgba(var(--ar),.5);color:var(--a2);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+
+/* Lista de temas (texto) */
+.thg{grid-template-columns:1fr;gap:10px}
+.tt{flex-direction:row;justify-content:flex-start;gap:14px;padding:12px 14px;text-align:left}
+.tt .tp{width:62px;height:38px;flex:none}
+.tt .tp i{top:7px;height:6px;left:7px;right:7px}.tt .tp b{bottom:7px;height:10px;left:7px}
+.tt .tn{flex:1;font-size:24px;text-transform:uppercase;letter-spacing:.03em}
+.tt .tk{position:static;top:auto;right:auto}
+.adm.cl{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15);color:var(--muted)}
+
+.chip.bad{background:#3a1212;color:#fca5a5;border-color:#7f1d1d}
+.ev.c .dot{background:var(--bad)}
+.acts2{display:grid;gap:6px;flex:none}
+.sbtn.bad{border-color:rgba(248,113,113,.5);color:#fca5a5}
+.nl{display:flex;flex-direction:column;gap:10px;margin-top:14px;max-height:62vh;overflow:auto}
+.nit{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.nit.nw{border-color:rgba(var(--ar),.6);box-shadow:0 0 12px rgba(var(--ar),.25)}
+.nit b{display:block;font-size:20px}.nit p{margin:4px 0 6px;font-size:14px;color:#d8d6e2}.nit span{font-size:12px}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -474,17 +517,31 @@ const c=COIN[k]||["$","#fde68a","#b45309"];
 return `<svg viewBox="0 0 64 64"><defs><linearGradient id="c${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient></defs><circle cx="32" cy="32" r="28" fill="url(#c${k})"/><circle cx="32" cy="32" r="22" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/><text x="32" y="${c[0].length>2?38:40}" text-anchor="middle" font-size="${c[0].length>2?15:22}" font-weight="900" font-style="italic" fill="#fff" stroke="rgba(0,0,0,.35)" stroke-width=".8" font-family="Impact,'Arial Black',sans-serif">${c[0]}</text><path d="M12 22C17 10 30 6 42 8C30 12 22 18 18 30Z" fill="#fff" opacity=".45"/></svg>`}
 function art(x){if(IMG[x.k])return `<img class="ar" src="${IMG[x.k]}" style="object-position:${x.pos||'center'}" alt="${x.n}">`;return `<svg class="ar" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g${x.k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${x.c[0]}"/><stop offset="1" stop-color="${x.c[1]}"/></linearGradient></defs><rect width="160" height="120" fill="url(#g${x.k})"/><circle cx="120" cy="34" r="40" fill="rgba(255,255,255,.14)"/><polygon points="0,120 55,25 115,120" fill="rgba(255,255,255,.09)"/><polygon points="75,120 135,8 160,50 160,120" fill="rgba(0,0,0,.28)"/><path d="M0 98L160 52" stroke="rgba(255,255,255,.3)" stroke-width="2"/><path d="M0 108L160 62" stroke="rgba(255,255,255,.15)" stroke-width="5"/><text x="12" y="84" font-size="52" font-weight="900" font-style="italic" fill="#fff" stroke="rgba(0,0,0,.4)" stroke-width="1.5" font-family="Impact,'Arial Black',sans-serif">${mono(x.n)}</text></svg>`}
 const dg=c=>`<svg class="dg" viewBox="0 0 150 120"><use href="#edl" x="50" y="8" width="80" height="80"/><use href="#edl" x="10" y="58" width="44" height="44"/><use href="#edl" x="104" y="68" width="36" height="36"/><use href="#edl" x="84" y="2" width="26" height="26"/></svg>`;
-let view="home",g=null,pk=null,tab="all",q="",mode="reg",me=null,mem={users:{},sess:null},bn=0,otab="buy",ofil="all",sdep=false;
-function load(){try{const u=localStorage.getItem("dh_users"),s=localStorage.getItem("dh_sess");if(u)mem.users=JSON.parse(u);if(s)mem.sess=s}catch(e){}}
-function save(){try{localStorage.setItem("dh_users",JSON.stringify(mem.users));if(mem.sess)localStorage.setItem("dh_sess",mem.sess);else localStorage.removeItem("dh_sess")}catch(e){}}
-async function hash(m,p){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(m+":"+p));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return btoa(m+":"+p)}}
+let view="home",g=null,pk=null,tab="all",q="",mode="reg",me=null,bn=0,otab="buy",ofil="all",sdep=false;
+const SUPABASE_URL="https://ndteiwirbkbpfqeeoyev.supabase.co",SUPABASE_KEY="sb_publishable_q6wL-K6UVXBJb38Eb01ApA_XvkcwhLt";
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let adm=null,aq="";
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function save(){if(!me)return;try{localStorage.setItem("dr_cart_"+me.id,JSON.stringify(me.cart))}catch(e){}}
+async function loadMe(){const {data:{user}}=await sb.auth.getUser();if(!user){me=null;return}
+const [p,o,d,f,nt,nr]=await Promise.all([sb.from("profiles").select("*").eq("id",user.id).single(),sb.from("orders").select("*").eq("user_id",user.id).order("created_at",{ascending:false}),sb.from("deposits").select("*").eq("user_id",user.id).order("created_at",{ascending:false}),sb.from("favorites").select("game_key").eq("user_id",user.id),sb.from("notifications").select("*").order("created_at",{ascending:false}).limit(30),sb.from("notif_reads").select("notif_id").eq("user_id",user.id)]);
+if(p.error||!p.data){me=null;return}
+if(p.data.banned){await sb.auth.signOut();me=null;toast("Tu cuenta fue bloqueada por el administrador.",true);return}
+let cart=[];try{cart=JSON.parse(localStorage.getItem("dr_cart_"+user.id)||"[]")}catch(e){}
+const rs=new Set((nr.data||[]).map(x=>x.notif_id));
+me={id:user.id,email:p.data.email,name:p.data.name||"Jugador",avatar:p.data.avatar||"",theme:p.data.theme||"green",bal:+p.data.balance,admin:p.data.is_admin,cart,fav:(f.data||[]).map(x=>x.game_key),orders:(o.data||[]).map(x=>({k:x.game_key,g:x.game_name,id:x.player_id,q:x.qty,u:x.unit,usd:+x.price,t:Date.parse(x.created_at),st:x.status==="done"?"done":x.status==="cancelled"?"cancel":"run"})),notifs:(nt.data||[]).map(x=>({id:x.id,t:x.title,b:x.body,at:Date.parse(x.created_at),read:rs.has(x.id)})),deps:(d.data||[]).map(x=>({a:+x.amount,h:x.tx_hash,t:Date.parse(x.created_at),s:x.status}))}}
+async function boot(){await loadMe();render();loadStats();setInterval(()=>{if(me&&!document.hidden)loadMe().then(()=>{if(me){drawTop();if(view==="orders")orders()}})},60000)}
+window.addEventListener("focus",()=>{if(me)loadMe().then(()=>me?drawTop():render())});
+async function buy(items,fromCart){const {error}=await sb.rpc("place_order",{p_items:items.map(i=>({k:i.k,id:i.id,q:i.q}))});
+if(error){const m=error.message;toast(m.includes("saldo")?"Saldo insuficiente. Ve a Wallet para depositar.":m.includes("bloqueada")?"Tu cuenta está bloqueada.":"No se pudo registrar el pedido.",true);return}
+if(fromCart)me.cart=[];save();await loadMe();toast("Pedido registrado.");if(fromCart)view="orders";render();loadStats()}
 function toast(t,err){const e=$("toast");e.textContent=t;e.className=err?"err":"";e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",3200)}
 function closeSplash(){const s=$("splash");if(s.classList.contains("open"))return;s.classList.add("open");setTimeout(()=>s.classList.add("out"),1100)}
 (function(){const br=$("br");[["DIAMOND",2.5],["RECHARGE",1.6]].forEach(([w,d0],r)=>{const l=document.createElement("div");if(r)l.className="c";[...w].forEach((ch,i)=>{const s=document.createElement("b");s.textContent=ch;s.style.animationDelay=(d0+i*.09)+"s";l.appendChild(s)});br.appendChild(l)});setTimeout(()=>$("splash").classList.add("go"),1500)})();
 (function(){const r=["ᚠ","ᚦ","ᚱ","ᛉ","ᛟ","ᛒ","ᛈ"],b=$("bg");for(let i=0;i<16;i++){const e=document.createElement("i");e.textContent=r[i%7];e.style.left=Math.random()*100+"%";e.style.fontSize=(18+Math.random()*22)+"px";e.style.animationDuration=(9+Math.random()*10)+"s";e.style.animationDelay=(-Math.random()*14)+"s";b.appendChild(e)}})();
 $("splash").onclick=closeSplash;setTimeout(closeSplash,4300);
 function drawTop(){const lg=`<div class="lg"><span class="rm"><svg viewBox="0 0 100 110"><use href="#rlogo"/></svg></span><div class="ti">DIAMOND<small>RECHARGE</small></div></div>`;
-$("top").innerHTML=lg+(me?`<div class="tr"><button class="pill" data-a="nav" data-v="wallet">${edl()}${money(me.bal)}</button><button class="ib" data-a="bell">${ic("bell")}</button></div>`:`<div class="tr"><button class="sbtn" data-a="open" data-v="log">Entrar</button><button class="sbtn p" data-a="open" data-v="reg">Crear cuenta</button></div>`)}
+$("top").innerHTML=lg+(me?`<div class="tr"><button class="pill" data-a="nav" data-v="wallet">${edl()}${money(me.bal)}</button><button class="ib" data-a="bell">${ic("bell")}${unread()?`<em>${unread()}</em>`:""}</button></div>`:`<div class="tr"><button class="sbtn" data-a="open" data-v="log">Entrar</button><button class="sbtn p" data-a="open" data-v="reg">Crear cuenta</button></div>`)}
 function drawNav(){const b=(v,i,l)=>`<button class="${view===v?"on":""}" data-a="nav" data-v="${v}">${ic(i)}${l}${v==="cart"&&me&&me.cart.length?`<em class="nb">${me.cart.length}</em>`:""}</button>`;
 $("nav").innerHTML=`<div>${b("home","home","Inicio")}${b("orders","receipt","Pedidos")}<button class="fab" data-a="nav" data-v="wallet" aria-label="Wallet">${edl("")}</button>${b("cart","cart","Carrito")}${b("profile","user","Cuenta")}</div>`}
 const BAN=[["BONO","en tu primer depósito"],["ENTREGA","rápida y segura"],["8 JUEGOS","disponibles para recargar"]];
@@ -494,17 +551,31 @@ async function loadStats(){try{if(typeof sb!=="undefined"){const {data}=await sb
 if(view==="home"&&document.activeElement.id!=="q")home()}
 function rank(){const R=ranked(),mx=Math.max(1,...R.map(a=>a.n)),any=R.some(a=>a.n>0);
 return `<div class="rk"><div class="rh"><h2 class="ti">Más recargados</h2><span class="mut">${any?"veces recargado":"Aún sin recargas"}</span></div>${R.slice(0,5).map((a,i)=>`<div class="rr" data-a="game" data-v="${a.x.k}"><span class="rn">${i+1}</span><div class="gt sm">${art(a.x)}</div><div class="rb"><b class="ti">${a.x.n}</b><div class="bar2"><i style="width:${a.n?Math.max(6,Math.round(a.n/mx*100)):0}%"></i></div></div><span class="rc">${a.n.toLocaleString("es")}</span></div>`).join("")}</div>`}
-const AVP=[["a1","pad","#22c55e","#065f46"],["a2","bolt","#3b82f6","#1e3a8a"],["a3","trophy","#f59e0b","#7c2d12"],["a4","star","#a855f7","#4c1d95"],["a5","users","#ef4444","#7f1d1d"],["a6","gift","#ec4899","#831843"],["a7","cart","#06b6d4","#164e63"],["a8","user","#84cc16","#365314"]];
+const AVP=[
+["a1","M13 47h38v4H13zM14 44L11 24l12 9 9-15 9 15 12-9-3 20z","#ffe27a","#f59e0b",""],
+["a2","M37 10L17 36h11l-3 18 22-28H35z","#8fd8ff","#2563eb",""],
+["a3","M32 10c1 8 11 13 11 25a11 11 0 01-22 0c0-7 4-10 6-16 2 2 3 4 3 7 3-4 4-10 2-16z","#ffb347","#ef4444",""],
+["a4","M21 16h22l9 11-20 25L12 27z","#a5f3fc","#0891b2",'<path d="M12 27h40M21 16l5 11 6 25 6-25 5-11" stroke="#fff" stroke-opacity=".6" stroke-width="1" fill="none"/>'],
+["a5","M32 10l17 6v13c0 11-7 19-17 24-10-5-17-13-17-24V16z","#9dffc0","#16a34a",'<path d="M32 21l3 6.2 6.8 1-4.9 4.8 1.2 6.8L32 36.6l-6.1 3.2 1.2-6.8-4.9-4.8 6.8-1z" fill="#05090b" opacity=".75"/>'],
+["a6","M17 22h30a8 8 0 018 8v6a9 9 0 01-16 5.5L36 39H28l-3 2.5A9 9 0 019 36v-6a8 8 0 018-8z","#e9c2ff","#9333ea",'<path d="M20 29h2v3h3v2h-3v3h-2v-3h-3v-2h3z" fill="#05090b" opacity=".75"/><circle cx="42" cy="29.5" r="2" fill="#05090b" opacity=".75"/><circle cx="46" cy="34" r="2" fill="#05090b" opacity=".75"/>'],
+["a7","M32 18a14 14 0 100 28 14 14 0 100-28zM32 22a10 10 0 110 20 10 10 0 110-20zM31 10h2v8h-2zM31 46h2v8h-2zM10 31h8v2h-8zM46 31h8v2h-8zM32 29.5a2.5 2.5 0 110 5 2.5 2.5 0 110-5z","#ff9aa2","#dc2626",""],
+["a8","M32 11l6.2 12.6 13.8 2-10 9.8 2.4 13.8L32 42.6 19.6 49.2 22 35.4l-10-9.8 13.8-2z","#ffb3e6","#ec4899",""]];
 function avHtml(u){const a=u.avatar||"";if(a.startsWith("data:"))return `<img class="avi" src="${a}" alt="">`;const p=AVP.find(x=>x[0]===a);
-if(p)return `<svg class="avi" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="avg${p[0]}" x1="8" y1="3" x2="56" y2="62" gradientUnits="userSpaceOnUse"><stop stop-color="${p[2]}"/><stop offset="1" stop-color="${p[3]}"/></linearGradient><radialGradient id="shine${p[0]}" cx="0" cy="0" r="1" gradientTransform="matrix(0 48 -48 0 22 9)" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><circle cx="32" cy="32" r="31" fill="url(#avg${p[0]})"/><circle cx="32" cy="32" r="29.5" fill="url(#shine${p[0]})" stroke="#fff" stroke-opacity=".38"/><circle cx="32" cy="32" r="23" fill="#07100d" fill-opacity=".22" stroke="#fff" stroke-opacity=".24"/><g transform="translate(16 16)" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" filter="drop-shadow(0 2px 2px #0008)"><use href="#i-${p[1]}" width="32" height="32"/></g><path d="M13 43c8 9 30 12 40-2" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/></svg>`;
+if(p)return `<svg class="avi" viewBox="0 0 64 64"><defs><radialGradient id="avb${p[0]}" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#1f2f36"/><stop offset="1" stop-color="#05090b"/></radialGradient><linearGradient id="avr${p[0]}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p[2]}"/><stop offset="1" stop-color="${p[3]}"/></linearGradient></defs><circle cx="32" cy="32" r="31" fill="url(#avb${p[0]})"/><circle cx="32" cy="32" r="29.5" fill="none" stroke="url(#avr${p[0]})" stroke-width="2.4"/><circle cx="32" cy="32" r="25" fill="none" stroke="${p[2]}" stroke-opacity=".28" stroke-width=".8" stroke-dasharray="2 3"/><path d="${p[1]}" fill="rgba(0,0,0,.5)" fill-rule="evenodd" transform="translate(0 1.8)"/><path d="${p[1]}" fill="url(#avr${p[0]})" fill-rule="evenodd"/>${p[4]}<path d="M12 22A22 22 0 0136 9 28 28 0 0016 34z" fill="#fff" opacity=".1"/></svg>`;
 return `<span class="avl ti">${_e((u.name||"?")[0]).toUpperCase()}</span>`}
-function applyTheme(t){try{t=t||localStorage.getItem("dr_theme")||"green";if(t==="default")t="green";if(!["green","blue","purple","yellow"].includes(t))t="green";document.documentElement.setAttribute("data-theme",t);localStorage.setItem("dr_theme",t)}catch(e){}}
+function applyTheme(t){try{t=t||localStorage.getItem("dr_theme")||"green";if(!["green","blue","purple","yellow","red"].includes(t))t="green";document.documentElement.setAttribute("data-theme",t);localStorage.setItem("dr_theme",t)}catch(e){}}
 async function setPrefs(p){if(!me)return;Object.assign(me,p);if(p.theme)applyTheme(p.theme);
 try{if(typeof sb!=="undefined"){const {error}=await sb.rpc("set_profile",{p_avatar:p.avatar!==undefined?p.avatar:null,p_theme:p.theme||null});if(error)toast("No se pudo guardar el cambio.",true)}else save()}catch(e){}
 if(!me)return;if(view==="profile")profile();else render()}
-function openAv(){$("avbox").innerHTML=`<button class="x" data-a="avclose">${ic("x")}</button><h2 class="ti" style="margin:0;font-size:26px">Tu foto de perfil</h2><p class="mut" style="margin:4px 0 0">Elige una o sube la tuya.</p><div class="avg">${AVP.map(p=>`<button data-a="avpick" data-v="${p[0]}" class="${me.avatar===p[0]?"on":""}">${avHtml({avatar:p[0]})}</button>`).join("")}</div><button class="big" data-a="avup" style="display:flex;gap:8px;justify-content:center;align-items:center">${ic("plus")}Subir desde mi galería</button><button class="sbtn" style="width:100%;margin-top:10px" data-a="avdel">Quitar foto</button><input type="file" id="avf" accept="image/*" hidden>`;$("avm").classList.add("on");$("avf").onchange=avFile}
+function openAv(){$("avbox").innerHTML=`<button class="x" data-a="avclose">${ic("x")}</button><h2 class="ti" style="margin:0;font-size:28px">Tu foto de perfil</h2><p class="mut" style="margin:4px 0 0">Elige un avatar o sube tu foto.</p><div class="avg">${AVP.map(p=>`<button data-a="avpick" data-v="${p[0]}" class="${me.avatar===p[0]?"on":""}">${avHtml({avatar:p[0]})}${me.avatar===p[0]?`<i class="ck">${ic("check")}</i>`:""}</button>`).join("")}</div><button class="upl" data-a="avup"><span class="upi">${ic("cam")}</span><span><b class="ti">Subir desde mi galería</b><span class="mut">Se recorta en círculo</span></span></button><button class="lnk2" data-a="avdel">Quitar foto</button><input type="file" id="avf" accept="image/*" hidden>`;$("avm").classList.add("on");$("avf").onchange=avFile}
+const THM=[["yellow","Amarillo","#facc15"],["red","Rojo","#ef4444"],["blue","Azul","#3b82f6"],["purple","Morado","#a855f7"],["green","Verde","#2fe27d"]];
+function openTheme(){const th=me.theme||"green";$("avbox").innerHTML=`<button class="x" data-a="avclose">${ic("x")}</button><h2 class="ti" style="margin:0;font-size:28px">Tema predeterminado</h2><p class="mut" style="margin:4px 0 0">Elige el color de tu página.</p><div class="thg">${THM.map(([k,n,c])=>`<button class="tt ${th===k?"on":""}" data-a="theme" data-v="${k}" style="--c:${c}"><span class="tp"><i></i><b></b></span><span class="tn ti">${n}</span><span class="tk">${ic("check")}</span></button>`).join("")}</div>`;$("avm").classList.add("on")}
 function avFile(e){const f=e.target.files&&e.target.files[0];if(!f)return;if(!/^image\//.test(f.type)){toast("Elige una imagen.",true);return}
 const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=192,c=document.createElement("canvas");c.width=c.height=s;const x=c.getContext("2d"),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,s,s);setPrefs({avatar:c.toDataURL("image/jpeg",0.82)});$("avm").classList.remove("on")};im.onerror=()=>toast("No se pudo leer la imagen.",true);im.src=r.result};r.readAsDataURL(f)}
+const unread=()=>me&&me.notifs?me.notifs.filter(n=>!n.read).length:0;
+function openNotifs(){const L=me.notifs||[];const dt=t=>new Date(t).toLocaleDateString("es",{day:"numeric",month:"short"})+" · "+new Date(t).toLocaleTimeString("es",{hour:"2-digit",minute:"2-digit"});
+$("avbox").innerHTML=`<button class="x" data-a="avclose">${ic("x")}</button><h2 class="ti" style="margin:0;font-size:28px">Avisos</h2><div class="nl">${L.map(n=>`<div class="nit ${n.read?"":"nw"}"><b class="ti">${_e(n.t)}</b>${n.b?`<p>${_e(n.b)}</p>`:""}<span class="mut">${dt(n.at)}</span></div>`).join("")||`<p class="mut" style="margin:12px 0 0">No tienes avisos todavía.</p>`}</div>`;$("avm").classList.add("on");
+if(L.some(n=>!n.read)){L.forEach(n=>n.read=true);drawTop();if(typeof sb!=="undefined")sb.rpc("mark_notifs_read")}}
 const frm=x=>me?`${x.u} · desde ${edl("ex")}${money(Math.min(...x.p.map(p=>p[1])))}`:"Crea tu cuenta para ver precios";
 function home(){const R=ranked(),ff=R[0].x,hot=R[0].n>0;
 $("app").innerHTML=`<div class="sr">${ic("search")}<input id="q" placeholder="¿Qué juego quieres recargar?" value="${q}"></div>
@@ -529,23 +600,24 @@ if(id.length<5){r.className="vres bad";r.textContent="Escribe el ID del jugador.
 r.className="vres";r.textContent="Verificando…";
 const o=await verifyId(g,id);
 if(o.ok){r.className="vres ok";r.innerHTML=ic("check")+" Jugador: "+_e(o.name)}else{r.className="vres bad";r.textContent=o.msg}}
-async function verifyId(){return{ok:false,msg:"La verificación se activa al conectar tu proveedor."}}
+async function verifyId(game,id){try{const {data,error}=await sb.functions.invoke("verify-id",{body:{game,id}});if(error||!data||!data.name)return{ok:false,msg:(data&&data.error)||"No se pudo verificar este ID."};return{ok:true,name:data.name}}catch(e){return{ok:false,msg:"La verificación no está disponible por ahora."}}}
 function chk(){const ok=$("uid").value.trim().length>=5&&pk!==null;$("add").disabled=$("now").disabled=!ok}
 function item(){const x=gk(g),p=x.p[pk];return{k:x.k,g:x.n,id:$("uid").value.trim(),q:p[0],u:x.u,usd:p[1]}}
 function cart(){const t=me.cart.reduce((s,c)=>s+c.usd,0);
 $("app").innerHTML=`<div class="pg"><h1 class="ti">Mi carrito</h1></div><div class="grp">${me.cart.map((c,i)=>`<div class="or"><div class="th">${art(gk(c.k))}</div><div class="oi"><b>${c.q.toLocaleString("es")} ${c.u}</b><span class="mut">${c.g} · ID ${c.id}</span></div><div class="od"><b>${money(c.usd)}</b><button class="sbtn" data-a="rm" data-v="${i}">Quitar</button></div></div>`).join("")||`<div class="mut">Tu carrito está vacío.</div>`}</div>
 ${me.cart.length?`<div class="pn"><div class="row"><b>Total</b><b>${money(t)} ${edw()}</b></div><button class="big" data-a="pay">Pagar con saldo</button></div>`:""}`}
-function monthSum(){const n=new Date();return me.orders.filter(o=>{const d=new Date(o.t);return d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear()})}
-function orders(){const all=me.orders,done=all.filter(o=>o.st==="done").length,run=all.length-done,mo=monthSum().length;
-const list=otab==="buy"?all.filter(o=>ofil==="all"||(ofil==="done")===(o.st==="done")):[];
+function monthSum(){const n=new Date();return me.orders.filter(o=>{const d=new Date(o.t);return o.st!=="cancel"&&d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear()})}
+function orders(){const all=me.orders,done=all.filter(o=>o.st==="done").length,run=all.filter(o=>o.st==="run").length,canc=all.filter(o=>o.st==="cancel").length,mo=monthSum().length;
+const list=otab==="buy"?all.filter(o=>ofil==="all"||(ofil==="done"&&o.st==="done")||(ofil==="run"&&o.st==="run")||(ofil==="canc"&&o.st==="cancel")):[];
 const dt=t=>new Date(t).toLocaleDateString("es",{day:"numeric",month:"short"})+" · "+new Date(t).toLocaleTimeString("es",{hour:"2-digit",minute:"2-digit"});
-const chip=(ok,a,b)=>ok?`<span class="chip">${ic("check")}${a}</span>`:`<span class="chip run">${ic("clock")}${b}</span>`;
+const ochip=o=>o.st==="done"?`<span class="chip">${ic("check")}Entregado</span>`:o.st==="cancel"?`<span class="chip bad">${ic("x")}Cancelado</span>`:`<span class="chip run">${ic("clock")}En curso</span>`;
+const dchip=d=>d.s==="ok"?`<span class="chip">${ic("check")}Acreditado</span>`:d.s==="rejected"?`<span class="chip bad">${ic("x")}Rechazado</span>`:`<span class="chip run">${ic("clock")}Pendiente</span>`;
 $("app").innerHTML=`<div class="oh"><div class="pg" style="margin:0 0 8px"><h1 class="ti">Mis pedidos</h1></div>
 <div class="ut" style="margin-bottom:10px"><button class="${otab==="buy"?"on":""}" data-a="ot" data-v="buy">Compras</button><button class="${otab==="dep"?"on":""}" data-a="ot" data-v="dep">Depósitos</button></div>
 <div class="kp"><div><b class="ti">${done}</b><span>Entregados</span></div><div><b class="ti">${run}</b><span>En curso</span></div><div><b class="ti">${mo}</b><span>Este mes</span></div></div></div>
-${otab==="buy"?`<div class="fl" style="margin-top:14px"><button class="${ofil==="all"?"on":""}" data-a="of" data-v="all">Todos <b>${all.length}</b></button><button class="${ofil==="done"?"on":""}" data-a="of" data-v="done">Entregados <b>${done}</b></button><button class="${ofil==="run"?"on":""}" data-a="of" data-v="run">En curso <b>${run}</b></button></div>
-<div class="tl" style="margin-top:16px">${list.map(o=>`<div class="ev ${o.st==="done"?"d":""}"><span class="dot"></span><div class="evc"><div class="th">${art(gk(o.k))}</div><div class="et"><b class="ti">${o.g}</b><span class="es">${o.q.toLocaleString("es")} ${o.u} · ${edl("ex")}${money(o.usd)} ${edw()}</span><span class="es">ID ${o.id} · ${dt(o.t)}</span></div>${chip(o.st==="done","Entregado","En curso")}</div></div>`).join("")||`<div class="mut">Aún no tienes pedidos.</div>`}</div>`
-:`<div class="tl" style="margin-top:16px">${(me.deps||[]).map(d=>`<div class="ev ${d.s==="ok"?"d":""}"><span class="dot"></span><div class="evc"><div class="th" style="display:grid;place-items:center;background:#1c1424">${edl("gm")}</div><div class="et"><b class="ti">Depósito</b><span class="es">${money(d.a)} USDT</span><span class="es">${String(d.h).slice(0,16)}… · ${dt(d.t)}</span></div>${chip(d.s==="ok","Acreditado","Pendiente")}</div></div>`).join("")||`<div class="mut">No has notificado depósitos.</div>`}</div>`}`}
+${otab==="buy"?`<div class="fl" style="margin-top:14px"><button class="${ofil==="all"?"on":""}" data-a="of" data-v="all">Todos <b>${all.length}</b></button><button class="${ofil==="done"?"on":""}" data-a="of" data-v="done">Entregados <b>${done}</b></button><button class="${ofil==="run"?"on":""}" data-a="of" data-v="run">En curso <b>${run}</b></button><button class="${ofil==="canc"?"on":""}" data-a="of" data-v="canc">Cancelados <b>${canc}</b></button></div>
+<div class="tl" style="margin-top:16px">${list.map(o=>`<div class="ev ${o.st==="done"?"d":o.st==="cancel"?"c":""}"><span class="dot"></span><div class="evc"><div class="th">${art(gk(o.k))}</div><div class="et"><b class="ti">${o.g}</b><span class="es">${o.q.toLocaleString("es")} ${o.u} · ${edl("ex")}${money(o.usd)} ${edw()}</span><span class="es">ID ${o.id} · ${dt(o.t)}</span>${o.st==="cancel"?`<span class="es" style="color:#7ff0b0">Créditos devueltos: +${money(o.usd)}</span>`:""}</div>${ochip(o)}</div></div>`).join("")||`<div class="mut">Aún no tienes pedidos.</div>`}</div>`
+:`<div class="tl" style="margin-top:16px">${(me.deps||[]).map(d=>`<div class="ev ${d.s==="ok"?"d":d.s==="rejected"?"c":""}"><span class="dot"></span><div class="evc"><div class="th" style="display:grid;place-items:center;background:#1c1424">${edl("gm")}</div><div class="et"><b class="ti">Depósito</b><span class="es">${money(d.a)} USDT</span><span class="es">${String(d.h).slice(0,16)}… · ${dt(d.t)}</span></div>${dchip(d)}</div></div>`).join("")||`<div class="mut">No has notificado depósitos.</div>`}</div>`}`}
 function chart(){const bal=me.bal,days=[];for(let i=13;i>=0;i--){const end=new Date();end.setHours(23,59,59,999);end.setDate(end.getDate()-i);days.push(bal+me.orders.filter(o=>o.t>end.getTime()).reduce((s,o)=>s+o.usd,0))}
 const mx=Math.max(...days),mn=Math.min(...days),r=mx-mn||1,pts=days.map((v,i)=>`${i*(300/13)},${70-((v-mn)/r)*56}`).join(" ");
 return `<svg viewBox="0 0 300 80" style="width:100%;height:90px"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399" stop-opacity=".45"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></linearGradient></defs><polygon points="0,80 ${pts} 300,80" fill="url(#cg)"/><polyline points="${pts}" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linejoin="round"/></svg>`}
@@ -556,36 +628,43 @@ ${sdep?`<div class="pn"><h3 class="ti">Añadir saldo</h3><div class="mut">Envía
 <div class="mi"><div><span>Gastado este mes</span><b class="ti">−${money(sp)}</b></div><div><span>Movimientos</span><b class="ti">${mv}</b></div></div>
 <div class="pn"><h3 class="ti">Tu saldo, últimos 14 días</h3>${chart()}</div>
 <div class="hd"><h2 class="ti" style="font-size:22px">Movimientos recientes</h2></div>
-<div class="grp">${me.orders.slice(0,4).map(o=>`<div class="or"><div class="th">${art(gk(o.k))}</div><div class="oi"><b>${o.q.toLocaleString("es")} ${o.u}</b><span class="mut">${o.g}</span></div><b class="ti">−${money(o.usd)}</b></div>`).join("")||`<div class="mut">Sin movimientos todavía.</div>`}</div>`}
+<div class="grp">${me.orders.slice(0,4).map(o=>`<div class="or"><div class="th">${art(gk(o.k))}</div><div class="oi"><b>${o.q.toLocaleString("es")} ${o.u}</b><span class="mut">${o.g}</span></div>${o.st==="cancel"?`<b class="ti" style="color:#7ff0b0">+${money(o.usd)}</b>`:`<b class="ti">−${money(o.usd)}</b>`}</div>`).join("")||`<div class="mut">Sin movimientos todavía.</div>`}</div>`}
 const _e=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function profile(){const rw=(i,t,s,a,v)=>`<button class="row2" data-a="${a}"${v?` data-v="${v}"`:""}><span class="ico">${ic(i)}</span><span><b class="ti">${t}</b><span class="mut">${s}</span></span><span class="gx">${ic("chev")}</span></button>`;
-const th=me.theme||"green",sw=(k,n,c)=>`<button data-a="theme" data-v="${k}" class="${th===k?"on":""}"><i style="background:${c}"></i>${n}</button>`;
-$("app").innerHTML=`<div class="pc"><button class="av avb" data-a="avmenu" aria-label="Cambiar foto">${avHtml(me)}<i class="cam">${ic("cam")}</i></button><div><div class="ti pn1">${_e(me.name)}</div><div class="mut">${_e(me.email||mem.sess)}</div></div></div>
-<div class="kp"><div><b class="ti">${me.orders.length}</b><span>Recargas</span></div><div><b class="ti">${money(me.bal)}</b><span>Saldo EDL</span></div><div><b class="ti">${me.fav.length}</b><span>Favoritos</span></div></div>
-${rw("star","Mis favoritos","Tus juegos guardados","favs")}${rw("bell","Avisos","Novedades de tu cuenta","bell")}${me.admin?rw("lock","Panel de administrador","Usuarios, saldos y pedidos","nav","admin"):""}<div class="thm"><h3 class="ti">Tema de la página</h3><div class="mut">Elige el color que más te guste.</div><select class="theme-select" id="themeChoice" aria-label="Elegir tema"><option value="default" ${!me.theme||me.theme==="green"?"selected":""}>Tema predeterminado</option><option value="green" style="color:#2fe27d">Verde</option><option value="purple" style="color:#c084fc" ${me.theme==="purple"?"selected":""}>Morado</option><option value="blue" style="color:#60a5fa" ${me.theme==="blue"?"selected":""}>Azul</option><option value="yellow" style="color:#facc15" ${me.theme==="yellow"?"selected":""}>Amarillo</option></select></div>${rw("x","Cerrar sesión","Salir de tu cuenta","logout")}`}
+const tc=THM.find(x=>x[0]===(me.theme||"green"))||THM[0];
+$("app").innerHTML=`<div class="pc"><button class="av avb" data-a="avmenu" aria-label="Cambiar foto">${avHtml(me)}<i class="cam">${ic("cam")}</i></button><div><div class="ti pn1">${_e(me.name)}</div><div class="mut">${_e(me.email||mem.sess)}</div>${me.admin?`<span class="adm">Administrador</span>`:`<span class="adm cl">Cuenta de cliente</span>`}</div></div>
+<div class="kp"><div><b class="ti">${me.orders.filter(o=>o.st!=="cancel").length}</b><span>Recargas</span></div><div><b class="ti">${money(me.bal)}</b><span>Saldo EDL</span></div><div><b class="ti">${me.fav.length}</b><span>Favoritos</span></div></div>
+${rw("star","Mis favoritos","Tus juegos guardados","favs")}${rw("bell","Avisos","Novedades de tu cuenta","bell")}${me.admin?rw("lock","Panel de administrador","Usuarios, saldos y pedidos","nav","admin"):""}
+<button class="row2" data-a="thmmenu"><span class="ico"><i class="dotc" style="background:${tc[2]}"></i></span><span><b class="ti">Tema predeterminado</b><span class="mut">${tc[1]}</span></span><span class="gx">${ic("chev")}</span></button>
+${rw("x","Cerrar sesión","Salir de tu cuenta","logout")}<p class="mut" style="text-align:center;font-size:11px;margin:14px 0 0">Conectado a ${typeof SUPABASE_URL!=="undefined"?SUPABASE_URL.replace("https://","").split(".")[0]:"demo"}</p>`}
 function lockView(){$("app").innerHTML=`<div class="pn" style="text-align:center"><h3 class="ti">Inicia sesión</h3><p class="mut">Crea tu cuenta para ver tus pedidos, saldo y carrito.</p><button class="big" data-a="open" data-v="reg">Crear cuenta</button></div>`}
 function render(){applyTheme(me&&me.theme);drawTop();drawNav();
-if(view==="home")home();else if(!me)lockView();else if(view==="game")game();else if(view==="cart")cart();else if(view==="orders")orders();else if(view==="wallet")wallet();else profile();scrollTo(0,0)}
+if(view==="home")home();else if(!me)lockView();else if(view==="game")game();else if(view==="cart")cart();else if(view==="orders")orders();else if(view==="wallet")wallet();else if(view==="admin"&&me.admin)adminView();else profile();scrollTo(0,0)}
 function openM(m){mode=m;setM();$("apass").type="password";$("eyeb").innerHTML=ic("eye");$("aerr").textContent="";$("modal").classList.add("on");setTimeout(()=>{const f=$(mode==="reg"?"aname":"amail");f&&f.focus&&f.focus()},60)}
 function setM(){const r=mode==="reg";$("tReg").classList.toggle("on",r);$("tLog").classList.toggle("on",!r);$("fname").style.display=r?"block":"none";$("smw").style.display=r?"flex":"none";$("ago").textContent=r?"Crear cuenta":"Entrar";$("at").textContent=r?"Crea tu cuenta":"Bienvenido de nuevo";$("as").textContent=r?"Recarga tus juegos en segundos. Es gratis y toma menos de un minuto.":"Entra para ver tus precios, tu saldo y tus pedidos.";$("swt").textContent=r?"¿Ya tienes cuenta?":"¿Aún no tienes cuenta?";$("swb").textContent=r?"Inicia sesión":"Crea una";$("apass").autocomplete=r?"new-password":"current-password"}
 async function go(){const b=$("ago");if(b.disabled)return;b.disabled=true;b.classList.add("ld");try{await go0()}finally{b.disabled=false;b.classList.remove("ld")}}
 async function go0(){const n=$("aname").value.trim(),m=$("amail").value.trim().toLowerCase(),p=$("apass").value,er=$("aerr");
 if(!/^\S+@\S+\.\S+$/.test(m)){er.textContent="Correo no válido.";return}
 if(p.length<6){er.textContent="La contraseña debe tener al menos 6 caracteres.";return}
-const h=await hash(m,p);
-if(mode==="reg"){if(!n){er.textContent="Escribe tu nombre.";return}if(mem.users[m]){er.textContent="Ese correo ya tiene cuenta.";return}mem.users[m]={name:n,h,bal:0,orders:[],cart:[],fav:[],deps:[]}}
-else{const u=mem.users[m];if(!u||u.h!==h){er.textContent="Correo o contraseña incorrectos.";return}}
-mem.sess=m;save();me=mem.users[m];$("modal").classList.remove("on");$("apass").value="";view="home";render()}
-function act(a,v){switch(a){
-case"nav":view=v;render();break;
+er.textContent="";
+if(SUPABASE_URL.includes("TU-PROYECTO")||SUPABASE_KEY.includes("TU_ANON")){er.textContent="Falta pegar tu Project URL de Supabase en index.html.";return}
+if(mode==="reg"){if(!n){er.textContent="Escribe tu nombre.";return}
+const {data,error}=await sb.auth.signUp({email:m,password:p,options:{data:{name:n}}});
+if(error){const m=error.message;er.textContent=m.includes("registered")?"Ese correo ya tiene cuenta.":/invalid/i.test(m)?"Supabase rechazó ese correo. Usa un correo real (por ejemplo @gmail.com).":/rate/i.test(m)?"Demasiados intentos. Espera un minuto.":m;return}
+if(!data.session){const r=await sb.auth.signInWithPassword({email:m,password:p});if(r.error){er.textContent=CONF;return}}}
+else{const {error}=await sb.auth.signInWithPassword({email:m,password:p});if(error){er.textContent=/invalid login/i.test(error.message)?"Correo o contraseña incorrectos.":/not confirmed/i.test(error.message)?CONF:error.message;return}}
+await loadMe();if(!me){er.textContent="No se pudo entrar.";return}
+$("modal").classList.remove("on");$("apass").value="";view="home";render()}
+async function act(a,v){switch(a){
+case"nav":if(v==="admin")adm=null;view=v;render();if(v==="profile")loadMe().then(()=>{if(me&&view==="profile")profile()});break;
 case"srch":view="home";render();$("q").focus();break;
 case"open":openM(v);break;case"mreg":mode="reg";setM();break;case"mlog":mode="log";setM();break;
 case"close":$("modal").classList.remove("on");break;case"go":go();break;
 case"tab":tab=v;grid();break;
-case"bell":toast("No tienes notificaciones nuevas.");break;
+case"bell":openNotifs();break;
 case"favs":tab="fav";view="home";render();break;
 case"game":if(!me){openM("reg");toast("Crea tu cuenta para ver los precios.");return}g=v;pk=null;view="game";render();break;
-case"fav":{if(!me){openM("reg");return}const i=me.fav.indexOf(v);i<0?me.fav.push(v):me.fav.splice(i,1);save();grid();break}
+case"fav":{if(!me){openM("reg");return}const i=me.fav.indexOf(v);if(i<0){me.fav.push(v);await sb.from("favorites").insert({user_id:me.id,game_key:v})}else{me.fav.splice(i,1);await sb.from("favorites").delete().eq("user_id",me.id).eq("game_key",v)}grid();break}
 case"verify":verifyBtn();break;
 case"eye":{const p=$("apass"),s=p.type==="password";p.type=s?"text":"password";$("eyeb").innerHTML=ic(s?"eyeoff":"eye");break}
 case"mswitch":mode=mode==="reg"?"log":"reg";setM();$("aerr").textContent="";break;
@@ -594,25 +673,32 @@ case"avclose":$("avm").classList.remove("on");break;
 case"avpick":setPrefs({avatar:v});$("avm").classList.remove("on");break;
 case"avup":$("avf").click();break;
 case"avdel":setPrefs({avatar:""});$("avm").classList.remove("on");break;
-case"theme":setPrefs({theme:v});break;
+case"theme":setPrefs({theme:v});openTheme();break;
+case"thmmenu":openTheme();break;
+case"ocan":if(confirm("¿Cancelar este pedido y devolver los créditos al usuario?"))await admDo("admin_cancel_order",{p_order:v},"Pedido cancelado y créditos devueltos");break;
+case"drej":if(confirm("¿Rechazar este depósito?"))await admDo("admin_reject_deposit",{p_dep:v},"Depósito rechazado");break;
+case"ntsend":{const g=i=>$(i).value.trim(),t=g("nt_t");if(!t){toast("Escribe un título.",true);return}const {error}=await sb.rpc("admin_send_notification",{p_email:g("nt_u")||null,p_title:t,p_body:g("nt_b")||null});if(error){toast(/usuario_no_encontrado/.test(error.message)?"No existe un usuario con ese correo.":"No se pudo enviar el aviso.",true);return}toast("Aviso enviado.");$("nt_t").value="";$("nt_b").value="";$("nt_u").value="";break}
 case"pk":pk=+v;document.querySelectorAll(".opt").forEach((b,j)=>b.classList.toggle("sel",j===pk));chk();break;
 case"add":me.cart.push(item());save();drawTop();toast("Añadido al carrito");break;
-case"now":{const it=item();if(me.bal<it.usd){toast("Saldo insuficiente. Ve a Wallet para depositar.",true);return}me.bal=+(me.bal-it.usd).toFixed(2);me.orders.unshift({...it,t:Date.now(),st:"run"});save();drawTop();toast("Pedido registrado.");break}
+case"now":await buy([item()],false);break;
 case"rm":me.cart.splice(+v,1);save();render();break;
-case"pay":{const t=me.cart.reduce((s,c)=>s+c.usd,0);if(me.bal<t){toast("Saldo insuficiente. Ve a Wallet para depositar.",true);return}me.bal=+(me.bal-t).toFixed(2);const n=Date.now();me.cart.forEach(c=>me.orders.unshift({...c,t:n,st:"run"}));me.cart=[];save();toast("Pedidos registrados.");view="orders";render();break}
+case"pay":await buy(me.cart.slice(),true);break;
 case"ot":otab=v;render();break;case"of":ofil=v;render();break;case"ot2":otab="dep";view="orders";render();break;
 case"sdep":sdep=!sdep;render();break;
-case"dep":{const a=parseFloat($("damt").value),h=$("dhash").value.trim();if(!(a>0)||h.length<10){toast("Escribe el monto y el hash de la transacción.",true);return}me.deps=me.deps||[];me.deps.unshift({a,h,t:Date.now()});save();toast("Depósito notificado. Se acreditará al verificarlo.");sdep=false;otab="dep";view="orders";render();break}
+case"dep":{const a=parseFloat($("damt").value),h=$("dhash").value.trim();if(!(a>0)||h.length<10){toast("Escribe el monto y el hash de la transacción.",true);return}const {error}=await sb.from("deposits").insert({user_id:me.id,amount:a,tx_hash:h});if(error){toast(error.code==="23505"?"Ese hash ya fue enviado.":"No se pudo enviar el aviso.",true);return}await loadMe();toast("Depósito notificado. Se acreditará al verificarlo.");sdep=false;otab="dep";view="orders";render();break}
 case"copy":{try{navigator.clipboard.writeText(ADDR).then(()=>toast("Dirección copiada"),()=>toast("Copia la dirección manualmente.",true))}catch(e){toast("Copia la dirección manualmente.",true)}break}
-case"logout":mem.sess=null;save();me=null;view="home";render();break}}
+case"adc":await admDo("admin_credit_deposit",{p_dep:v},"Depósito acreditado");break;
+case"aod":await admDo("admin_set_order",{p_order:v,p_status:"done"},"Pedido entregado");break;
+case"aadj":{const n=parseFloat(prompt("EDL a dar (usa signo − para quitar):"));if(!n)return;await admDo("admin_adjust_balance",{p_user:v,p_amount:n},"Saldo actualizado");break}
+case"aban":{const u=adm.u.find(x=>x.id===v);if(!u||!confirm((u.banned?"¿Reactivar a ":"¿Expulsar a ")+u.name+"?"))return;await admDo("admin_set_ban",{p_user:v,p_banned:!u.banned},u.banned?"Cuenta reactivada":"Cuenta expulsada");break}
+case"logout":await sb.auth.signOut();me=null;adm=null;view="home";render();break}}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(!t)return;e.stopPropagation();act(t.dataset.a,t.dataset.v)});
-document.addEventListener("change",e=>{if(e.target.id==="themeChoice")setPrefs({theme:e.target.value});});
-load();if(mem.sess&&mem.users[mem.sess]){me=mem.users[mem.sess];me.cart=me.cart||[];me.fav=me.fav||[];me.deps=me.deps||[]}
-render();$("lgm").src=LOGOG;$("eyeb").innerHTML=ic("eye");$("mtimg").src=MTIMG;
+boot();render();$("lgm").src=LOGOG;$("eyeb").innerHTML=ic("eye");$("mtimg").src=MTIMG;
 $("apass").addEventListener("input",()=>{const v=$("apass").value;let s=0;if(v.length>=6)s++;if(v.length>=10)s++;if(/[A-Z]/.test(v)&&/[a-z]/.test(v))s++;if(/\d/.test(v)&&/[^A-Za-z0-9]/.test(v))s++;$("sm").dataset.s=v?s:0;$("smt").textContent=v?["","Débil","Aceptable","Buena","Fuerte"][s]:"Mínimo 6 caracteres"});
 ["aname","amail","apass"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter")go()}));
 $("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").classList.remove("on")});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")$("modal").classList.remove("on")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("modal").classList.remove("on");$("avm").classList.remove("on")}});
+$("avm").addEventListener("click",e=>{if(e.target===$("avm"))$("avm").classList.remove("on")});
 
 (function(){const loc=location.href.split("#")[0].split("?")[0];let base=null,shown=false;
 const go=()=>{location.href=location.pathname+"?v="+Date.now()};
@@ -626,6 +712,18 @@ if(/[?&]mantenimiento/.test(location.search))open(true);
 check();setInterval(check,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()})})();
 
 loadStats();setInterval(()=>{if(view==="home"&&document.activeElement.id!=="q"){bn++;const b=document.querySelector(".ban");if(b){const s=BAN[bn%3];b.querySelector("h3").textContent=s[0];b.querySelector("p").textContent=s[1];b.querySelectorAll(".dots b").forEach((d,i)=>d.classList.toggle("on",i===bn%3))}}},3500);
+async function loadAdm(){const [u,d,o]=await Promise.all([sb.from("profiles").select("*").order("created_at",{ascending:false}),sb.from("deposits").select("*,profiles(name,email)").eq("status","pending").order("created_at"),sb.from("orders").select("*,profiles(name,email)").eq("status","run").order("created_at")]);adm={u:u.data||[],d:d.data||[],o:o.data||[]}}
+async function admDo(fn,args,msg){const {error}=await sb.rpc(fn,args);if(error){toast("Error: "+error.message,true);return}toast(msg);await loadAdm();adminView()}
+function uRows(){const l=adm.u.filter(x=>((x.email||"")+(x.name||"")).toLowerCase().includes(aq.toLowerCase()));
+return l.map(x=>`<div class="or"><div class="oi"><b>${esc(x.name)||"—"}${x.is_admin?" · admin":""}${x.banned?" · bloqueado":""}</b><span class="mut">${esc(x.email)}</span><span class="mut">${money(+x.balance)} ${edw()}</span></div><div style="display:grid;gap:6px"><button class="sbtn p" data-a="aadj" data-v="${x.id}">± EDL</button>${x.is_admin?"":`<button class="sbtn" data-a="aban" data-v="${x.id}">${x.banned?"Reactivar":"Expulsar"}</button>`}</div></div>`).join("")||'<div class="mut">Sin usuarios.</div>'}
+function adminView(){if(!adm){$("app").innerHTML='<div class="pn mut">Cargando…</div>';loadAdm().then(adminView);return}
+$("app").innerHTML=`<div class="pg"><h1 class="ti">Admin</h1></div>
+<div class="stat3"><div>${ic("users")}<b class="ti">${adm.u.length}</b><span>Usuarios</span></div><div>${ic("wallet")}<b class="ti">${adm.d.length}</b><span>Depósitos</span></div><div>${ic("clock")}<b class="ti">${adm.o.length}</b><span>Pedidos</span></div></div>
+<div class="grp"><div class="gh"><b class="ti">Depósitos por acreditar</b></div>${adm.d.map(d=>`<div class="or"><div class="oi"><b>${money(+d.amount)} · ${esc(d.profiles&&d.profiles.name)}</b><span class="mut">${esc(d.tx_hash.slice(0,22))}…</span></div><div class="acts2"><button class="sbtn p" data-a="adc" data-v="${d.id}">Acreditar</button><button class="sbtn bad" data-a="drej" data-v="${d.id}">Rechazar</button></div></div>`).join("")||'<div class="mut">Ninguno.</div>'}</div>
+<div class="grp"><div class="gh"><b class="ti">Pedidos por entregar</b></div>${adm.o.map(o=>`<div class="or"><div class="oi"><b>${o.qty} ${esc(o.unit)} · ${esc(o.game_name)}</b><span class="mut">ID ${esc(o.player_id)} · ${esc(o.profiles&&o.profiles.name)} · ${money(+o.price)} EDL</span></div><div class="acts2"><button class="sbtn p" data-a="aod" data-v="${o.id}">Confirmar</button><button class="sbtn bad" data-a="ocan" data-v="${o.id}">Cancelar</button></div></div>`).join("")||'<div class="mut">Ninguno.</div>'}</div>
+<div class="grp"><div class="gh"><b class="ti">Enviar aviso</b></div><input class="in" id="nt_u" placeholder="Correo del usuario (vacío = todos)" autocomplete="off"><input class="in" id="nt_t" placeholder="Título" autocomplete="off"><input class="in" id="nt_b" placeholder="Mensaje (opcional)" autocomplete="off"><button class="big" data-a="ntsend" style="margin-top:0">Enviar aviso</button></div>
+<div class="grp"><div class="gh"><b class="ti">Usuarios</b></div><input class="in" id="aq" placeholder="Buscar por nombre o correo…" value="${esc(aq)}"><div id="ul">${uRows()}</div></div>`;
+$("aq").oninput=e=>{aq=e.target.value;$("ul").innerHTML=uRows()}}
 </script>
 </body>
 </html>
