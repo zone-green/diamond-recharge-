@@ -485,6 +485,17 @@ nav .fab img{width:46px;height:46px;display:block}
 #mt.man .mtt .m{display:inline}#mt.man #mtm{display:block}#mt.man #mtadm{display:inline-block;margin-top:14px}
 
 .pic img.scr{mix-blend-mode:screen}
+
+.stp{display:flex;gap:6px;margin:6px 0 14px}
+.stp span{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--muted)}
+.stp i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.15)}
+.stp .done{color:#7ff0b0}.stp .done i{background:rgba(52,211,153,.2);border-color:#34d399}
+.stp .on{color:#fff}.stp .on i{background:var(--a1);color:var(--on);border-color:var(--a1);box-shadow:0 0 14px rgba(var(--ar),.6)}
+.sumr{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);margin-bottom:14px}
+.sumr .th{width:50px;height:50px;border-radius:12px}
+.sumv{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:linear-gradient(180deg,#16a34a,#0b5a2a);border:2px solid #3df58b;box-shadow:0 0 12px rgba(61,245,139,.45)}
+.sumv .bag{width:20px;height:20px}.sumv b{font-size:20px}.sumv small{font-size:12px;color:#d9ffe8}
+.soldb{margin-top:14px;padding:14px;border-radius:14px;background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.45);color:#fecaca;font-weight:700;text-align:center}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -610,11 +621,11 @@ let wm="usdt",wc="",wph="",wh="";
 const dsal=()=>{const n=parseInt(wc,10);return Number.isFinite(n)?n:0};
 function depPanel(){const n=dsal(),sal=wm==="saldo";
 const tog=`<div class="pms" style="margin-bottom:14px"><button class="${sal?"":"on"}" data-a="wm" data-v="usdt">USDT</button><button class="${sal?"on":""}" data-a="wm" data-v="saldo">Saldo móvil</button></div>`;
-const need=sal?`${n>=5?`Envía <b>${(n*280).toLocaleString("es")} de saldo</b> a este número:`:"Escribe al menos 5 créditos (1.400 de saldo) para ver cuánto enviar al número:"}<div class="snum"><b class="ti">${SALDO_NUM}</b><button class="sbtn" data-a="copynum">Copiar</button></div>`
-:`${n>=5?`Envía <b>${n} USDT</b> a esta dirección:`:"Escribe al menos 5 créditos (5 USDT) para ver cuánto enviar:"}<div class="addr">${ADDR}</div><button class="sbtn" data-a="copy">Copiar dirección</button><div class="mut" style="font-size:12px;margin-top:8px">Confirma la red con soporte antes de enviar: una red equivocada puede perder los fondos.</div>`;
+const need=sal?`${n>=5?`Envía <b>${Math.round(n*RS).toLocaleString("es")} de saldo</b> a este número:`:"Escribe al menos 5 créditos ("+Math.round(5*RS).toLocaleString("es")+" de saldo) para ver cuánto enviar al número:"}<div class="snum"><b class="ti">${SALDO_NUM}</b><button class="sbtn" data-a="copynum">Copiar</button></div>`
+:`${n>=5?`Envía <b>${+(n*RU).toFixed(2)} USDT</b> a esta dirección:`:"Escribe al menos 5 créditos ("+(5*RU)+" USDT) para ver cuánto enviar:"}<div class="addr">${ADDR}</div><button class="sbtn" data-a="copy">Copiar dirección</button><div class="mut" style="font-size:12px;margin-top:8px">Confirma la red con soporte antes de enviar: una red equivocada puede perder los fondos.</div>`;
 const who=sal?`<label class="fl2"><span>Número desde el que envías</span><div class="inw">${ic("user")}<input id="wph" inputmode="numeric" placeholder="Ej: 53123456" value="${_e(wph)}" autocomplete="off"></div></label>`
 :`<label class="fl2"><span>Hash de la transacción</span><div class="inw">${ic("lock")}<input id="wh" placeholder="Pega el hash" value="${_e(wh)}" autocomplete="off"></div></label>`;
-return `<div class="pn"><h3 class="ti">Recargar créditos</h3>${tog}<div class="spn" style="margin-top:0"><div class="mut" style="margin-bottom:8px">${sal?"1 crédito (EDL) = 280 de saldo móvil":"1 crédito (EDL) = 1 USDT"} · mínimo 5 créditos</div>
+return `<div class="pn"><h3 class="ti">Recargar créditos</h3>${tog}<div class="spn" style="margin-top:0"><div class="mut" style="margin-bottom:8px">${sal?"1 crédito (EDL) = "+RS+" de saldo móvil":"1 crédito (EDL) = "+RU+" USDT"} · mínimo 5 créditos</div>
 <label class="fl2"><span>Créditos a recargar</span><div class="inw">${edl("ex")}<input id="wc" inputmode="numeric" placeholder="Mínimo 5" value="${_e(wc)}" autocomplete="off"></div></label>
 <div class="chq">${[5,10,20,50].map(v=>`<button data-a="wcset" data-v="${v}" class="${n===v?"on":""}">${v}</button>`).join("")}</div>
 <div class="sinst">${need}</div>${who}
@@ -640,18 +651,32 @@ $("q").oninput=e=>{q=e.target.value;grid()};grid()}
 function grid(){const fav=me?me.fav:[];
 const l=G.filter(x=>x.n.toLowerCase().includes(q.toLowerCase())&&(tab==="all"||fav.includes(x.k)));
 $("cnt").textContent=l.length+" juegos";$("tAll").className=tab==="all"?"on":"";$("tFav").className=tab==="fav"?"on":"";
-$("gg").innerHTML=l.map(x=>`<div class="gr" data-a="game" data-v="${x.k}"><div class="gt">${art(x)}</div><div class="gi"><b class="ti">${x.n}</b><span>${frm(x)}</span></div><button class="st ${fav.includes(x.k)?"on":""}" data-a="fav" data-v="${x.k}">${ic("star")}</button><span class="chv">${ic("chev")}</span></div>`).join("")||`<div class="mut">No hay juegos aquí.</div>`}
+$("gg").innerHTML=l.map(x=>`<div class="gr" data-a="game" data-v="${x.k}"><div class="gt">${art(x)}</div><div class="gi"><b class="ti">${x.n}</b><span>${frm(x)}</span>${SOLD.has(x.k)?`<span class="chip bad" style="align-self:flex-start;margin-top:4px">Agotado</span>`:""}</div><button class="st ${fav.includes(x.k)?"on":""}" data-a="fav" data-v="${x.k}">${ic("star")}</button><span class="chv">${ic("chev")}</span></div>`).join("")||`<div class="mut">No hay juegos aquí.</div>`}
 const bag=()=>`<svg class="bag" viewBox="0 0 24 24"><path d="M8.6 2.5h6.8l-1.7 3.2h-3.4z" fill="#fff"/><path d="M9.4 6.6C6 9.2 4.2 12.4 4.2 15.6a5.2 5.2 0 005.2 5.2h5.2a5.2 5.2 0 005.2-5.2c0-3.2-1.8-6.4-5.2-9z" fill="#fff"/><text x="12" y="18" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0b5a2a" font-family="Arial,Helvetica,sans-serif">$</text></svg>`;
 let maint=false,mtOn=false;
-async function checkMaint(){try{const {data,error}=await sb.rpc("get_maintenance");if(!error)maint=data===true}catch(e){}applyMaint()}
+async function checkMaint(){try{const {data,error}=await sb.rpc("get_maintenance");if(!error)maint=data===true;const s=await sb.rpc("get_soldout");if(!s.error&&Array.isArray(s.data))SOLD=new Set(s.data);const r=await sb.rpc("get_rates");if(!r.error&&r.data){RS=+r.data.saldo||280;RU=+r.data.usdt||1}}catch(e){}applyMaint()}
 function applyMaint(){const blocked=maint&&!(me&&me.admin),el=$("mt");
 if(blocked&&!mtOn){mtOn=true;el.classList.add("on");el.classList.add("man")}
 else if(!blocked&&mtOn){mtOn=false;el.classList.remove("man");el.classList.remove("on")}
 const bar=$("mbar");if(bar)bar.textContent=(maint&&me&&me.admin)?"Mantenimiento activo · solo tú puedes entrar":""}
+let payStep=2,gnm="";
+function payView(){const x=gk(g),p=pk!==null?x.p[pk]:null;if(!p||!me||SOLD.has(x.k)){view="game";game();return}
+const s=saldoOf(p[1]),reg=x.k==="cod"?(p[3]?" (Garena)":" (India)"):"";
+const st=`<div class="stp"><span class="done"><i>1</i>Recarga</span><span class="${payStep===2?"on":"done"}"><i>2</i>Tus datos</span><span class="${payStep===3?"on":""}"><i>3</i>Pago</span></div>`;
+const sum=`<div class="sumr"><div class="th">${art(x)}</div><div class="et"><b class="ti">${x.n}${reg}</b><span class="es">${p[0].toLocaleString("es")} ${x.u} · ID ${_e(gid.trim())}</span></div><div class="sumv">${bag()}<b>${s.toLocaleString("es")}</b><small>saldo</small></div></div>`;
+const body=payStep===2?`<label class="fl2"><span>Nombre de quien transfiere</span><div class="inw">${ic("user")}<input id="pnm" placeholder="Tu nombre" value="${_e(gnm||me.name)}" autocomplete="off"></div></label>
+<label class="fl2"><span>Número desde el que vas a transferir</span><div class="inw">${ic("user")}<input id="pph" inputmode="numeric" placeholder="Ej: 53123456" value="${_e(gph)}" autocomplete="off"></div></label>
+<button class="big" id="pnext" data-a="paynext" disabled>Continuar</button>`
+:`<div class="sinst">Transfiere <b>${s.toLocaleString("es")} de saldo</b> desde el ${_e(gph)} a este número:<div class="snum"><b class="ti">${SALDO_NUM}</b><button class="sbtn" data-a="copynum">Copiar</button></div></div>
+<div class="fl2"><span>Captura de la transferencia</span><button class="upl" data-a="proofpick"><span class="upi">${ic("cam")}</span><span><b class="ti">${pf?"Captura lista":"Subir captura"}</b><span class="mut">${pf?"Toca para cambiarla":"Obligatoria"}</span></span></button>${pfu?`<img class="pfv" src="${pfu}" alt="Captura">`:""}<input type="file" id="pff" accept="image/*" hidden></div>
+<button class="big" id="sbtn" data-a="saldosend" disabled>Enviar pedido</button><p class="mut" style="font-size:12px;text-align:center;margin:10px 0 0">Tu pedido quedará en espera hasta que verifiquemos el pago.</p>`;
+$("app").innerHTML=`<button class="back" data-a="payback">${ic("back")}Volver</button>${st}<div class="pn">${sum}${body}</div>`;
+if(payStep===2){const f=()=>{gnm=$("pnm").value;gph=$("pph").value;$("pnext").disabled=!(gnm.trim().length>=2&&/^\d{8,12}$/.test(gph.trim()))};$("pnm").oninput=f;$("pph").oninput=f;f()}
+else{$("pff").onchange=pfFile;$("sbtn").disabled=!pf}}
 let pm="edl",pf=null,pfu="",gid="",gph="",rg=0;const SALDO_NUM="59348187";
-const saldoOf=p=>Math.round(p*280);
+let RS=280,RU=1,SOLD=new Set();const saldoOf=p=>Math.round(p*RS);
 function saldoPanel(){const x=gk(g),p=pk!==null?x.p[pk]:null,s=p?saldoOf(p[1]):0;
-return `<div class="spn"><div class="mut" style="margin-bottom:6px">1 EDL = 280 de saldo móvil</div>
+return `<div class="spn"><div class="mut" style="margin-bottom:6px">1 EDL = ${RS} de saldo móvil</div>
 <div class="sinst">${p?`Envía <b>${s.toLocaleString("es")} de saldo</b> a este número:`:"Elige un paquete para ver cuánto debes enviar a este número:"}<div class="snum"><b class="ti">${SALDO_NUM}</b><button class="sbtn" data-a="copynum">Copiar</button></div></div>
 <label class="fl2"><span>Número desde el que envías</span><div class="inw">${ic("user")}<input id="sph" inputmode="numeric" placeholder="Ej: 53123456" value="${_e(gph)}" autocomplete="off"></div></label>
 <div class="fl2"><span>Captura de la transferencia</span><button class="upl" data-a="proofpick"><span class="upi">${ic("cam")}</span><span><b class="ti">${pf?"Captura lista":"Subir captura"}</b><span class="mut">${pf?"Toca para cambiarla":"Obligatoria"}</span></span></button>${pfu?`<img class="pfv" src="${pfu}" alt="Captura">`:""}<input type="file" id="pff" accept="image/*" hidden></div>
@@ -663,23 +688,23 @@ $("app").innerHTML=`<button class="back" data-a="nav" data-v="home">${ic("back")
 <div class="mut" style="margin-bottom:8px">Método de pago</div><div class="pms"><button class="${sal?"":"on"}" data-a="pm" data-v="edl">Créditos EDL</button><button class="${sal?"on":""}" data-a="pm" data-v="saldo">Saldo móvil</button></div>
 ${x.k==="cod"?`<div class="mut" style="margin-bottom:8px">Región</div><div class="pms"><button class="${rg===0?"on":""}" data-a="rg" data-v="0">India</button><button class="${rg===1?"on":""}" data-a="rg" data-v="1">Garena</button></div>`:""}<div class="mut" style="margin-bottom:8px">Elige tu paquete de ${x.u}</div>
 <div class="pk">${x.p.map((p,i)=>(x.k==="cod"&&(p[3]||0)!==rg)?"":`<button class="opt${pk===i?" sel":""}" data-a="pk" data-v="${i}"><div class="r1"><span class="pic">${cur(x.k,p[0],i,x.p.length)}</span><span class="pt"><b class="ti">${p[0].toLocaleString("es")}</b><small>${x.u}</small>${p[2]?`<small class="bn">${p[2]} + ${p[0]-p[2]} bono</small>`:""}</span></div><span class="pp${sal?" sd":""}">${sal?`${bag()}<i class="sep"></i><b>${saldoOf(p[1]).toLocaleString("es")}</b> <small>saldo</small>`:`${edl("ex")}${money(p[1])} ${edw()}`}</span></button>`).join("")}</div>
-${!me?`<button class="big" data-a="open" data-v="reg" style="margin-top:14px">Inicia sesión para comprar</button>`:sal?saldoPanel():`<button class="big g" id="add" disabled data-a="add">Añadir al carrito</button><button class="big" id="now" disabled data-a="now">Comprar ahora</button>`}</div>`;
+${SOLD.has(x.k)?`<div class="soldb">Este artículo está agotado. Por el momento no está disponible.</div>`:!me?`<button class="big" data-a="open" data-v="reg" style="margin-top:14px">Inicia sesión para comprar</button>`:sal?`<button class="big" id="pbtn" data-a="paygo" disabled style="margin-top:14px">Procesar pago</button>`:`<button class="big g" id="add" disabled data-a="add">Añadir al carrito</button><button class="big" id="now" disabled data-a="now">Comprar ahora</button>`}</div>`;
 $("uid").oninput=()=>{gid=$("uid").value;$("vres").textContent="";chk()};
-if(sal&&me){$("sph").oninput=()=>{gph=$("sph").value;chk()};$("pff").onchange=pfFile}
+
 chk()}
-function pfFile(e){const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(b=>{pf=b;pfu=c.toDataURL("image/jpeg",0.7);view==="wallet"?wallet():game()},"image/jpeg",0.72)};im.onerror=()=>toast("No se pudo leer la imagen.",true);im.src=r.result};r.readAsDataURL(f)}
+function pfFile(e){const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(b=>{pf=b;pfu=c.toDataURL("image/jpeg",0.7);view==="wallet"?wallet():view==="pay"?payView():game()},"image/jpeg",0.72)};im.onerror=()=>toast("No se pudo leer la imagen.",true);im.src=r.result};r.readAsDataURL(f)}
 async function saldoSend(){const x=gk(g),p=x.p[pk],b=$("sbtn");if(!b||b.disabled)return;b.disabled=true;b.classList.add("ld");
 try{const path=me.id+"/"+Date.now()+".jpg";
 const up=await sb.storage.from("proofs").upload(path,pf,{contentType:"image/jpeg"});
 if(up.error){toast("No se pudo subir la captura. Intenta de nuevo.",true);return}
-const {error}=await sb.rpc("place_saldo_order",{p_k:x.k,p_id:gid.trim(),p_q:p[0],p_phone:gph.trim(),p_proof:path});
-if(error){const m=error.message;toast(m.includes("bloqueada")?"Tu cuenta está bloqueada.":m.includes("telefono")?"Revisa el número desde el que envías.":m.includes("id_invalido")?"Revisa el ID del jugador.":"No se pudo enviar el pedido.",true);return}
-pf=null;pfu="";gph="";pm="edl";await loadMe();toast("Pedido enviado. Verificaremos tu pago.");otab="buy";ofil="all";view="orders";render()}
+const {error}=await sb.rpc("place_saldo_order",{p_k:x.k,p_id:gid.trim(),p_q:p[0],p_phone:gph.trim(),p_proof:path,p_name:(gnm||me.name).trim()});
+if(error){const m=error.message;toast(m.includes("agotado")?"Este artículo está agotado.":m.includes("mantenimiento")?"La página está en mantenimiento.":m.includes("bloqueada")?"Tu cuenta está bloqueada.":m.includes("telefono")?"Revisa el número desde el que envías.":m.includes("id_invalido")?"Revisa el ID del jugador.":"No se pudo enviar el pedido.",true);return}
+pf=null;pfu="";gph="";gnm="";payStep=2;pm="edl";await loadMe();toast("Pedido enviado. Verificaremos tu pago.");otab="buy";ofil="all";view="orders";render()}
 finally{b.disabled=false;b.classList.remove("ld")}}
 async function openProof(id,kd){const o=(kd==="d"?adm.d:adm.rv).find(x=>x.id===id);if(!o)return;const pth=o.proof;if(!pth){toast("Este pago no tiene captura.",true);return}
 const {data,error}=await sb.storage.from("proofs").createSignedUrl(pth,600);
 if(error||!data){toast("No se pudo abrir la captura.",true);return}
-const isd=kd==="d",info=isd?(o.method==="saldo"?`${money(+o.amount)} EDL · ${(o.saldo||0).toLocaleString("es")} de saldo<br>desde ${esc(o.phone)} · ${esc(o.profiles&&o.profiles.name)}`:`${money(+o.amount)} EDL · ${money(+o.amount)} USDT<br>${esc(o.tx_hash.slice(0,28))}… · ${esc(o.profiles&&o.profiles.name)}`):`${(o.pay_amount||0).toLocaleString("es")} de saldo · desde ${esc(o.pay_phone)}<br>${o.qty} ${esc(o.unit)} · ID ${esc(o.player_id)}`;
+const isd=kd==="d",info=isd?(o.method==="saldo"?`${money(+o.amount)} EDL · ${(o.saldo||0).toLocaleString("es")} de saldo<br>desde ${esc(o.phone)} · ${esc(o.profiles&&o.profiles.name)}`:`${money(+o.amount)} EDL · ${money(+o.amount)} USDT<br>${esc(o.tx_hash.slice(0,28))}… · ${esc(o.profiles&&o.profiles.name)}`):`Nombre: ${esc(o.pay_name||(o.profiles&&o.profiles.name))} (cuenta ${esc(o.profiles&&o.profiles.name)})<br>${(o.pay_amount||0).toLocaleString("es")} de saldo · desde ${esc(o.pay_phone)}<br>${o.qty} ${esc(o.unit)} · ID ${esc(o.player_id)}`;
 $("avbox").innerHTML=`<button class="x" data-a="avclose">${ic("x")}</button><h2 class="ti" style="margin:0;font-size:26px">Captura del pago</h2><p class="mut" style="margin:4px 0 10px">${info}</p><img class="pfv" style="max-height:55vh" src="${data.signedUrl}" alt="Captura"><div class="acts3"><button class="big" data-a="${isd?"adc":"padm"}" data-v="${o.id}" style="margin:0">${isd?"Acreditar":"Admitir"}</button><button class="sbtn bad" data-a="${isd?"drej":"pcan"}" data-v="${o.id}">Rechazar</button></div>`;$("avm").classList.add("on")}
 async function verifyBtn(){const id=$("uid").value.trim(),r=$("vres");
 if(id.length<5){r.className="vres bad";r.textContent="Escribe el ID del jugador.";return}
@@ -687,7 +712,7 @@ r.className="vres";r.textContent="Verificando…";
 const o=await verifyId(g,id);
 if(o.ok){r.className="vres ok";r.innerHTML=ic("check")+" Jugador: "+_e(o.name)}else{r.className="vres bad";r.textContent=o.msg}}
 async function verifyId(game,id){try{const {data,error}=await sb.functions.invoke("verify-id",{body:{game,id}});if(error||!data||!data.name)return{ok:false,msg:(data&&data.error)||"No se pudo verificar este ID."};return{ok:true,name:data.name}}catch(e){return{ok:false,msg:"La verificación no está disponible por ahora."}}}
-function chk(){if(!me)return;const ok=$("uid").value.trim().length>=5&&pk!==null;if(pm==="saldo"){const b=$("sbtn");if(b)b.disabled=!(ok&&/^\d{8,12}$/.test(gph.trim())&&pf)}else{$("add").disabled=$("now").disabled=!ok}}
+function chk(){if(!me)return;const ok=$("uid").value.trim().length>=5&&pk!==null;if(pm==="saldo"){const b=$("pbtn");if(b)b.disabled=!ok}else{const a=$("add"),n=$("now");if(a)a.disabled=!ok;if(n)n.disabled=!ok}}
 function item(){const x=gk(g),p=x.p[pk];return{k:x.k,g:x.n+(x.k==="cod"?(p[3]?" (Garena)":" (India)"):""),id:$("uid").value.trim(),q:p[0],u:x.u,usd:p[1]}}
 function cart(){const t=me.cart.reduce((s,c)=>s+c.usd,0);
 $("app").innerHTML=`<div class="pg"><h1 class="ti">Mi carrito</h1></div><div class="grp">${me.cart.map((c,i)=>`<div class="or"><div class="th">${art(gk(c.k))}</div><div class="oi"><b>${c.q.toLocaleString("es")} ${c.u}</b><span class="mut">${c.g} · ID ${c.id}</span></div><div class="od"><b>${money(c.usd)}</b><button class="sbtn" data-a="rm" data-v="${i}">Quitar</button></div></div>`).join("")||`<div class="mut">Tu carrito está vacío.</div>`}</div>
@@ -708,7 +733,7 @@ function chart(){const bal=me.bal,days=[];for(let i=13;i>=0;i--){const end=new D
 const mx=Math.max(...days),mn=Math.min(...days),r=mx-mn||1,pts=days.map((v,i)=>`${i*(300/13)},${70-((v-mn)/r)*56}`).join(" ");
 return `<svg viewBox="0 0 300 80" style="width:100%;height:90px"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399" stop-opacity=".45"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></linearGradient></defs><polygon points="0,80 ${pts} 300,80" fill="url(#cg)"/><polyline points="${pts}" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linejoin="round"/></svg>`}
 function wallet0(){const sp=monthSum().filter(o=>o.pm!=="saldo").reduce((s,o)=>s+o.usd,0),mv=me.orders.length+(me.deps||[]).length;
-$("app").innerHTML=`<div class="wl"><div class="wc">${edl("wcoin")}<div><span class="mut">Saldo disponible</span><div class="wn ti">${money(me.bal)} ${edw("ewb")}</div><span class="mut">1 EDL = 1 USD · 1 EDL = 280 de saldo móvil</span></div></div>
+$("app").innerHTML=`<div class="wl"><div class="wc">${edl("wcoin")}<div><span class="mut">Saldo disponible</span><div class="wn ti">${money(me.bal)} ${edw("ewb")}</div><span class="mut">1 EDL = ${RU} USDT · 1 EDL = ${RS} de saldo móvil</span></div></div>
 <button class="big" data-a="sdep" style="display:flex;gap:10px;justify-content:center;align-items:center;margin-top:0">${ic("plus")}Recargar créditos</button></div>
 ${sdep?depPanel():""}
 <div class="mi"><div><span>Gastado este mes</span><b class="ti">−${money(sp)}</b></div><div><span>Movimientos</span><b class="ti">${mv}</b></div></div>
@@ -725,7 +750,7 @@ ${rw("star","Mis favoritos","Tus juegos guardados","favs")}${rw("bell","Avisos",
 ${rw("x","Cerrar sesión","Salir de tu cuenta","logout")}<p class="mut" style="text-align:center;font-size:11px;margin:14px 0 0">Conectado a ${typeof SUPABASE_URL!=="undefined"?SUPABASE_URL.replace("https://","").split(".")[0]:"demo"}</p>`}
 function lockView(){$("app").innerHTML=`<div class="pn" style="text-align:center"><h3 class="ti">Inicia sesión</h3><p class="mut">Crea tu cuenta para ver tus pedidos, saldo y carrito.</p><button class="big" data-a="open" data-v="reg">Crear cuenta</button></div>`}
 function render(){applyTheme(me&&me.theme);applyMaint();drawTop();drawNav();
-if(view==="home")home();else if(view==="game")game();else if(!me)lockView();else if(view==="cart")cart();else if(view==="orders")orders();else if(view==="wallet")wallet();else if(view==="admin"&&me.admin)adminView();else profile();scrollTo(0,0)}
+if(view==="home")home();else if(view==="game")game();else if(view==="pay"&&me)payView();else if(!me)lockView();else if(view==="cart")cart();else if(view==="orders")orders();else if(view==="wallet")wallet();else if(view==="admin"&&me.admin)adminView();else profile();scrollTo(0,0)}
 function openM(m){mode=m;setM();$("apass").type="password";$("eyeb").innerHTML=ic("eye");$("aerr").textContent="";$("modal").classList.add("on");setTimeout(()=>{const f=$(mode==="reg"?"aname":"amail");f&&f.focus&&f.focus()},60)}
 function setM(){const r=mode==="reg";$("tReg").classList.toggle("on",r);$("tLog").classList.toggle("on",!r);$("fname").style.display=r?"block":"none";$("smw").style.display=r?"flex":"none";$("ago").textContent=r?"Crear cuenta":"Entrar";$("at").textContent=r?"Crea tu cuenta":"Bienvenido de nuevo";$("as").textContent=r?"Recarga tus juegos en segundos. Es gratis y toma menos de un minuto.":"Entra para ver tus precios, tu saldo y tus pedidos.";$("swt").textContent=r?"¿Ya tienes cuenta?":"¿Aún no tienes cuenta?";$("swb").textContent=r?"Inicia sesión":"Crea una";$("apass").autocomplete=r?"new-password":"current-password"}
 async function go(){const b=$("ago");if(b.disabled)return;b.disabled=true;b.classList.add("ld");try{await go0()}finally{b.disabled=false;b.classList.remove("ld")}}
@@ -741,7 +766,7 @@ if(!data.session){const r=await sb.auth.signInWithPassword({email:m,password:p})
 else{const {error}=await sb.auth.signInWithPassword({email:m,password:p});if(error){er.textContent=/invalid login/i.test(error.message)?"Correo o contraseña incorrectos.":/not confirmed/i.test(error.message)?CONF:/fetch|network|failed/i.test(error.message)?NETERR:error.message;return}}
 await loadMe();if(!me){er.textContent="No se pudo entrar.";return}
 $("modal").classList.remove("on");$("apass").value="";view="home";render()}
-async function act(a,v){if(!me&&["add","now","saldosend"].includes(a)){openM("reg");toast("Inicia sesión o crea tu cuenta para comprar.",true);return}switch(a){
+async function act(a,v){if(!me&&["add","now","saldosend","paygo"].includes(a)){openM("reg");toast("Inicia sesión o crea tu cuenta para comprar.",true);return}switch(a){
 case"nav":if(v==="admin")adm=null;view=v;render();if(v==="profile")loadMe().then(()=>{if(me&&view==="profile")profile()});break;
 case"srch":view="home";render();$("q").focus();break;
 case"open":openM(v);break;case"mreg":mode="reg";setM();break;case"mlog":mode="log";setM();break;
@@ -777,6 +802,11 @@ case"wsend":walletSend();break;
 case"pvwd":openProof(v,"d");break;
 case"rg":rg=+v;pk=null;game();break;
 case"mtoggle":{if(!maint&&!confirm("¿Activar el mantenimiento? Nadie más podrá entrar hasta que lo desactives."))break;const {error}=await sb.rpc("admin_set_maintenance",{p_on:!maint});if(error){toast("No se pudo cambiar el mantenimiento. ¿Ya ejecutaste saldo.sql?",true);break}maint=!maint;toast(maint?"Mantenimiento ACTIVADO":"Mantenimiento desactivado");applyMaint();adminView();break}
+case"paygo":payStep=2;view="pay";render();break;
+case"payback":if(payStep===3){payStep=2;payView()}else{view="game";render()}break;
+case"paynext":payStep=3;payView();break;
+case"sold":{const on=!SOLD.has(v);const {error}=await sb.rpc("admin_set_soldout",{p_game:v,p_on:on});if(error){toast("No se pudo cambiar. ¿Ya ejecutaste saldo.sql?",true);break}on?SOLD.add(v):SOLD.delete(v);toast(on?"Marcado como agotado":"Habilitado");adminView();break}
+case"ratesave":{const a=parseFloat($("rs").value.replace(",",".")),b=parseFloat($("ru").value.replace(",","."));if(!(a>0)||!(b>0)){toast("Escribe números mayores que 0.",true);break}const {error}=await sb.rpc("admin_set_rates",{p_saldo:a,p_usdt:b});if(error){toast("No se pudo guardar el precio.",true);break}RS=a;RU=b;toast("Precio del crédito actualizado");adminView();break}
 case"pk":pk=+v;if(pm==="saldo"){game();break}document.querySelectorAll(".opt").forEach((b,j)=>b.classList.toggle("sel",j===pk));chk();break;
 case"add":me.cart.push(item());save();drawTop();toast("Añadido al carrito");break;
 case"now":await buy([item()],false);break;
@@ -819,7 +849,9 @@ function adminView(){if(!adm){$("app").innerHTML='<div class="pn mut">Cargando�
 $("app").innerHTML=`<div class="pg"><h1 class="ti">Admin</h1></div>
 <div class="stat3"><div>${ic("users")}<b class="ti">${adm.u.length}</b><span>Usuarios</span></div><div>${ic("wallet")}<b class="ti">${adm.d.length}</b><span>Depósitos</span></div><div>${ic("clock")}<b class="ti">${adm.o.length}</b><span>Pedidos</span></div></div>
 <div class="grp"><div class="gh"><b class="ti">Modo mantenimiento</b><span>${maint?"ACTIVO":"apagado"}</span></div><p class="mut" style="margin:0 0 10px;font-size:13px">Cuando está activo, todos ven "En mantenimiento" y solo tú puedes entrar.</p><button class="big${maint?"":" g"}" data-a="mtoggle" style="margin-top:0">${maint?"Desactivar mantenimiento":"Activar mantenimiento"}</button></div>
-<div class="grp"><div class="gh"><b class="ti">Pagos por saldo móvil</b><span>${adm.rv.length}</span></div>${adm.rv.map(o=>`<div class="or"><div class="oi"><b>${o.qty} ${esc(o.unit)} · ${esc(o.game_name)}</b><span class="mut">ID ${esc(o.player_id)} · ${esc(o.profiles&&o.profiles.name)}</span><span class="mut">${(o.pay_amount||0).toLocaleString("es")} de saldo · desde ${esc(o.pay_phone)}</span></div><div class="acts2"><button class="sbtn" data-a="pvw" data-v="${o.id}">Ver captura</button><button class="sbtn p" data-a="padm" data-v="${o.id}">Admitir</button><button class="sbtn bad" data-a="pcan" data-v="${o.id}">Rechazar</button></div></div>`).join("")||'<div class="mut">Ninguno.</div>'}</div>
+<div class="grp"><div class="gh"><b class="ti">Juegos</b></div>${G.map(x=>`<div class="or"><div class="gt sm">${art(x)}</div><div class="oi"><b>${x.n}</b><span class="mut">${SOLD.has(x.k)?"AGOTADO":"Disponible"}</span></div><button class="sbtn ${SOLD.has(x.k)?"p":"bad"}" data-a="sold" data-v="${x.k}">${SOLD.has(x.k)?"Habilitar":"Marcar agotado"}</button></div>`).join("")}</div>
+<div class="grp"><div class="gh"><b class="ti">Precio del crédito</b></div><label class="fl2"><span>Saldo por 1 crédito</span><div class="inw"><input id="rs" inputmode="decimal" value="${RS}"></div></label><label class="fl2"><span>USDT por 1 crédito</span><div class="inw"><input id="ru" inputmode="decimal" value="${RU}"></div></label><button class="big" data-a="ratesave" style="margin-top:0">Guardar precio</button></div>
+<div class="grp"><div class="gh"><b class="ti">Pagos por saldo móvil</b><span>${adm.rv.length}</span></div>${adm.rv.map(o=>`<div class="or"><div class="oi"><b>${o.qty} ${esc(o.unit)} · ${esc(o.game_name)}</b><span class="mut">ID ${esc(o.player_id)} · Nombre: ${esc(o.pay_name||(o.profiles&&o.profiles.name))} (cuenta ${esc(o.profiles&&o.profiles.name)})</span><span class="mut">${(o.pay_amount||0).toLocaleString("es")} de saldo · desde ${esc(o.pay_phone)}</span></div><div class="acts2"><button class="sbtn" data-a="pvw" data-v="${o.id}">Ver captura</button><button class="sbtn p" data-a="padm" data-v="${o.id}">Admitir</button><button class="sbtn bad" data-a="pcan" data-v="${o.id}">Rechazar</button></div></div>`).join("")||'<div class="mut">Ninguno.</div>'}</div>
 <div class="grp"><div class="gh"><b class="ti">Depósitos por acreditar</b></div>${adm.d.map(d=>`<div class="or"><div class="oi"><b>${money(+d.amount)} EDL · ${esc(d.profiles&&d.profiles.name)}</b><span class="mut">${d.method==="saldo"?`${(d.saldo||0).toLocaleString("es")} de saldo · desde ${esc(d.phone)}`:`${money(+d.amount)} USDT · ${esc(d.tx_hash.slice(0,18))}…`}</span></div><div class="acts2">${d.proof?`<button class="sbtn" data-a="pvwd" data-v="${d.id}">Ver captura</button>`:""}<button class="sbtn p" data-a="adc" data-v="${d.id}">Acreditar</button><button class="sbtn bad" data-a="drej" data-v="${d.id}">Rechazar</button></div></div>`).join("")||'<div class="mut">Ninguno.</div>'}</div>
 <div class="grp"><div class="gh"><b class="ti">Pedidos por entregar</b></div>${adm.o.map(o=>`<div class="or"><div class="oi"><b>${o.qty} ${esc(o.unit)} · ${esc(o.game_name)}</b><span class="mut">ID ${esc(o.player_id)} · ${esc(o.profiles&&o.profiles.name)} · ${money(+o.price)} EDL${o.pay_method==="saldo"?" · saldo móvil":""}</span></div><div class="acts2"><button class="sbtn p" data-a="aod" data-v="${o.id}">Confirmar</button><button class="sbtn bad" data-a="ocan" data-v="${o.id}">Cancelar</button></div></div>`).join("")||'<div class="mut">Ninguno.</div>'}</div>
 <div class="grp"><div class="gh"><b class="ti">Enviar aviso</b></div><input class="in" id="nt_u" placeholder="Correo del usuario (vacío = todos)" autocomplete="off"><input class="in" id="nt_t" placeholder="Título" autocomplete="off"><input class="in" id="nt_b" placeholder="Mensaje (opcional)" autocomplete="off"><button class="big" data-a="ntsend" style="margin-top:0">Enviar aviso</button></div>
