@@ -622,7 +622,7 @@ const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let adm=null,aq="";
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function save(){if(!me)return;try{localStorage.setItem("dr_cart_"+me.id,JSON.stringify(me.cart))}catch(e){}}
-async function loadMe(){let user=null;try{const r=await sb.auth.getSession();user=r&&r.data&&r.data.session?r.data.session.user:null}catch(e){if(me)return}if(!user){me=null;return}
+async function loadMe(){let user=null;try{const r=await sb.auth.getSession();user=r&&r.data&&r.data.session?r.data.session.user:null}catch(e){if(me)return}if(!user&&me){try{const r2=await sb.auth.refreshSession();user=r2&&r2.data&&r2.data.session?r2.data.session.user:null}catch(e){return}}if(!user){me=null;return}
 let p,o,d,f,nt,nr;try{[p,o,d,f,nt,nr]=await Promise.all([sb.from("profiles").select("*").eq("id",user.id).single(),sb.from("orders").select("*").eq("user_id",user.id).order("created_at",{ascending:false}),sb.from("deposits").select("*").eq("user_id",user.id).order("created_at",{ascending:false}),sb.from("favorites").select("game_key").eq("user_id",user.id),sb.from("notifications").select("*").order("created_at",{ascending:false}).limit(30),sb.from("notif_reads").select("notif_id").eq("user_id",user.id)])}catch(e){if(me)return;me=null;return}
 if(p.error||!p.data){if(me&&!(p.error&&p.error.code==="PGRST116"))return;me=null;return}
 if(p.data.banned){await sb.auth.signOut();me=null;toast("Tu cuenta fue bloqueada por el administrador.",true);return}
@@ -929,7 +929,7 @@ $("avm").addEventListener("click",e=>{if(e.target===$("avm"))$("avm").classList.
 
 (function(){const loc=location.href.split("#")[0].split("?")[0];let base=null,shown=false;
 const go=()=>{location.href=location.pathname+"?v="+Date.now()};
-const open=prev=>{if(shown)return;shown=true;$("mt").classList.add("on");$("mtbtn").onclick=prev?()=>{$("mt").classList.remove("on");shown=false;history.replaceState(null,"",location.pathname)}:go;
+const open=prev=>{if(shown)return;shown=true;if(!prev){const b=document.createElement("div");b.style.cssText="position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));z-index:96;max-width:520px;margin:0 auto;padding:12px 14px;border-radius:14px;background:#12301f;border:1px solid var(--ok);display:flex;gap:10px;align-items:center;justify-content:space-between;font-weight:700";b.innerHTML='<span>Hay una versión nueva</span><button style="padding:8px 14px;border-radius:10px;border:0;background:var(--a1);color:var(--on);font-weight:900">Actualizar</button>';b.querySelector("button").onclick=go;document.body.appendChild(b);return}$("mt").classList.add("on");$("mtbtn").onclick=prev?()=>{$("mt").classList.remove("on");shown=false;history.replaceState(null,"",location.pathname)}:go;
 if(prev){$("mtbtn").textContent="Cerrar vista previa";$("mts").textContent="Así lo verá la gente cuando haya una actualización.";return}
 let s=10;const tick=()=>{$("mtn").textContent=s;$("mtp").style.width=((10-s)*10)+"%";if(s--<=0){go();return}setTimeout(tick,1000)};tick()};
 const sig=async()=>{try{const r=await fetch(loc,{method:"HEAD",cache:"no-store"});if(!r.ok)return null;return r.headers.get("last-modified")||r.headers.get("etag")||null}catch(e){return null}};
