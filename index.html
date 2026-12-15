@@ -216,6 +216,39 @@ nav button.on{background:linear-gradient(180deg,#3b7bff,#1f55d6);color:#fff;font
 .pdots span{display:inline-block;animation:pls 1.2s infinite}.pdots span:nth-child(2){animation-delay:.2s}.pdots span:nth-child(3){animation-delay:.4s}
 .evc.clk{cursor:pointer}.evc.clk::after{content:"›";color:var(--a1);font-size:26px;font-weight:900;margin-left:2px;align-self:center;flex:none}
 .evc.clk:active{transform:scale(.985)}
+
+.lbbn{display:flex;align-items:center;gap:14px;margin:6px 0 14px;padding:16px;border-radius:20px;background:linear-gradient(135deg,rgba(var(--ar),.22),rgba(var(--ar),.05));border:1.5px solid rgba(var(--ar),.5);box-shadow:0 0 24px rgba(var(--ar),.18);width:100%;text-align:left;color:var(--text)}
+.lbbn .tro{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(var(--ar),.18);color:var(--gold);flex:none}.lbbn .tro .i{width:30px;height:30px}
+.lbbn b{display:block;font-size:19px}.lbbn span.mut{font-size:13.5px}
+.lbw{position:relative;width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center}
+.lba{position:relative;z-index:1;width:100%;height:100%;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle,var(--a2),#0a1330);border:2px solid #06110b;font-weight:900}
+.lba .avi{width:100%;height:100%;object-fit:cover;display:block}.lba .avl{font-size:20px}
+.lbw.shn::before{content:"";position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(from 0deg,#fff,var(--a1),#fde68a,var(--a2),#fff);animation:spin 3s linear infinite;filter:drop-shadow(0 0 7px rgba(var(--ar),.9))}
+.lbw.big{width:68px;height:68px}
+.shtag{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;color:#1a1200;background:linear-gradient(90deg,#fde68a,#fff,#fde68a,#fbbf24);background-size:220% 100%;animation:shm 2.4s linear infinite;box-shadow:0 0 12px rgba(251,191,36,.55)}
+@keyframes shm{to{background-position:-220% 0}}
+.av.gl{border-color:var(--a2)!important;animation:glw 2.2s ease-in-out infinite}
+@keyframes glw{50%{box-shadow:0 0 24px 5px rgba(var(--ar),.85)}}
+.pgb{height:12px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin:10px 0 4px}.pgb i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--a1),var(--a2));box-shadow:0 0 12px rgba(var(--ar),.7);transition:width .6s}
+.lbr{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:18px;background:#0a110d;border:1px solid rgba(255,255,255,.08);margin-top:9px}
+.lbr.me{border-color:rgba(var(--ar),.7);background:rgba(var(--ar),.1);box-shadow:0 0 16px rgba(var(--ar),.2)}
+.lbr .pos{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;flex:none;background:#14201a;color:var(--muted)}
+.lbr .pos.p1{background:linear-gradient(135deg,#fde68a,#f59e0b);color:#3b2400;box-shadow:0 0 14px rgba(245,158,11,.6)}
+.lbr .pos.p2{background:linear-gradient(135deg,#f1f5f9,#94a3b8);color:#1e293b}
+.lbr .pos.p3{background:linear-gradient(135deg,#fdba74,#b45309);color:#2a1100}
+.lbr .nm{flex:1;min-width:0}.lbr .nm b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbr .ct{font-weight:900;font-size:20px;text-align:right;line-height:1}.lbr .ct small{display:block;font-size:11px;font-weight:600;color:var(--muted)}
+.rwr{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:#0a110d;border:1px solid rgba(255,255,255,.08);margin-top:9px}
+.rwr.ok{border-color:rgba(var(--ar),.6);background:rgba(var(--ar),.08)}
+.rwr .lv{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(var(--ar),.14);font-weight:900;font-size:17px;flex:none;color:var(--a2)}
+.rwr .tx{flex:1;min-width:0}.rwr .tx b{display:block}.rwr .tx span{font-size:13px;color:var(--muted)}
+.rwr .cb{padding:9px 14px;border-radius:12px;border:0;font-weight:900;background:linear-gradient(180deg,var(--a2),var(--a1));color:var(--on);box-shadow:0 0 14px rgba(var(--ar),.5);flex:none}
+.lbh{margin:20px 2px 2px;font-size:20px}
+.atabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin:0 -2px;scrollbar-width:none}.atabs::-webkit-scrollbar{display:none}
+.atabs button{flex:none;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-weight:800;font-size:15px}
+.atabs button.on{background:linear-gradient(180deg,var(--a2),var(--a1));color:var(--on);border-color:transparent;box-shadow:0 0 16px rgba(var(--ar),.45)}
+.atabs em{font-style:normal;margin-left:7px;background:var(--bad);color:#fff;border-radius:999px;padding:1px 8px;font-size:12px}.atabs button.on em{background:#06110b;color:var(--a2)}
+.stat3>div[data-a]{cursor:pointer}
 #toast.err{background:#35151a;border-color:var(--bad)}
 
 /* paneles de vidrio: se ve el fondo a través */
@@ -658,7 +691,7 @@ ovOpen(`<div class="ov"><div class="tk"><div class="tkt"><div class="tkb"><span 
 <div class="tsb p">Procesando tu pedido<span class="pdots"><span>.</span><span>.</span><span>.</span></span></div>
 <div class="tpl">${ic("clock")}${isS?"Verificando tu pago":"Preparando tu recarga"}</div></div>
 <div class="tbd"><div class="tot"><div><small>TOTAL</small><b class="ti">${isS?`${(o.pa||0).toLocaleString("es")} saldo`:`${edl("gm")}${money(o.usd)} ${edw()}`}</b></div></div>
-<div class="tgr"><div class="tc"><span>Player ID</span><b>${esc(o.id||"—")}</b></div><div class="tc"><span>Método</span><b>${isS?"Saldo móvil":"Créditos EDL"}</b></div></div>
+<div class="tgr"><div class="tc"><span>Player ID</span><b>${esc(o.id||"—")}</b></div><div class="tc"><span>Método</span><b>${isS?"Saldo móvil":o.pm==="reward"?"Recompensa":"Créditos EDL"}</b></div></div>
 <div class="cn" style="margin-top:14px">Puedes cerrar esta pantalla, te avisaremos cuando esté lista.</div></div></div>
 <button class="ovb" data-a="ovorders">Ver mis pedidos</button><button class="ovb g" data-a="ovclose">Seguir comprando</button></div>`)}
 function ticket(o){
@@ -674,13 +707,38 @@ ovOpen(`<div class="ov"><div class="ovh"><button data-a="ovclose">${ic("back")}<
 <div class="rg ${cl}"><div class="rgi">${packImg(o.k,o.q)}</div>${done?`<span class="ckb">${ic("check")}</span>`:""}</div>
 <div class="tgm">${x.n.toUpperCase().replace(/ /g,"-")}</div><div class="tqt ti">${o.q.toLocaleString("es")} ${o.u}</div>
 <div class="tsb ${cl==="d"?"":cl}">${sub}</div>${secs?`<div class="tpl">${ic("bolt")}Entregado en ${secs>=3600?Math.round(secs/3600)+" h":secs>=60?Math.round(secs/60)+" min":secs+"s"}</div>`:""}</div>
-<div class="tbd"><div class="tot"><div><small>TOTAL PAGADO</small><b class="ti">${isS?`${(o.pa||0).toLocaleString("es")} saldo`:`${edl("gm")}${money(o.usd)} ${edw()}`}</b></div></div>
+<div class="tbd"><div class="tot"><div><small>TOTAL PAGADO</small><b class="ti">${o.pm==="reward"?"Regalo":isS?`${(o.pa||0).toLocaleString("es")} saldo`:`${edl("gm")}${money(o.usd)} ${edw()}`}</b></div></div>
 <div class="tgr"><div class="tc"><button class="cpb" data-a="cpid">${ic("copy")}</button><span>Player ID</span><b>${esc(o.id||"—")}</b></div>
 <div class="tc"><span>${o.nm?"Cuenta":"Juego"}</span><b>${esc(o.nm||o.g)}</b></div>
-<div class="tc"><span>Fecha</span><b>${fd}</b></div><div class="tc"><span>Método</span><b>${isS?"Saldo móvil":"Créditos EDL"}</b></div></div>
+<div class="tc"><span>Fecha</span><b>${fd}</b></div><div class="tc"><span>Método</span><b>${isS?"Saldo móvil":o.pm==="reward"?"Recompensa":"Créditos EDL"}</b></div></div>
 <div class="bar">${bars(no)}<div class="no"><small>N° DE ORDEN</small><b>${no}</b></div><button class="cpb" style="position:static;flex:none;margin-left:auto" data-a="cpno">${ic("copy")}</button></div>
 <div class="vf">${ic("check")}Comprobante verificado por Diamond Recharge</div><div class="cn">Conserva este comprobante como respaldo de tu compra</div></div></div></div>`)}
 function esc2(){}
+
+const TIERS=[[5,"Perfil brillante","Tu foto brilla y recibes la etiqueta Brillante","✨"],[10,"+0.02 EDL","Un regalito para tu saldo","EDL"],[20,"110 diamantes","Free Fire, entregados gratis","110"],[40,"220 diamantes","Free Fire, entregados gratis","220"],[60,"341 diamantes","Free Fire, entregados gratis","341"],[80,"572 diamantes","Free Fire, entregados gratis","572"],[100,"1166 diamantes","Free Fire, la recompensa final","1166"]];
+let lb=null;
+const doneCnt=()=>me?me.orders.filter(o=>o.st==="done"&&o.pm!=="reward"&&o.usd>0).length:0;
+const lbBanner=()=>`<button class="lbbn" data-a="lb"><span class="tro">${ic("trophy")}</span><span><b class="ti">Ranking de recargas</b><span class="mut">Sube de puesto y gana premios</span></span><span class="gx" style="margin-left:auto">${ic("chev")}</span></button>`;
+async function loadLb(){let r;try{r=await sb.rpc("get_ranking")}catch(e){lb={err:e.message};if(view==="rank")lbView();return}
+lb=r.error?{err:r.error.message}:r.data;if(view==="rank")lbView()}
+function lbAv(u,shine,big){return `<span class="lbw ${shine?"shn":""} ${big?"big":""}"><span class="lba">${avHtml(u)}</span></span>`}
+function lbView(){if(!me)return;const L=lb&&!lb.err?lb:null,mine=L?L.mine:doneCnt(),cl=new Set(L?L.claimed:[]),nxt=TIERS.find(t=>mine<t[0]);
+let h=`<div class="pn"><div style="display:flex;align-items:center;gap:14px">${lbAv(me,mine>=5,true)}<div style="min-width:0"><b class="ti" style="font-size:20px">${_e(me.name)}</b><div class="mut">${mine} ${mine===1?"recarga":"recargas"}${L&&L.pos?" · puesto #"+L.pos:""}</div>${mine>=5?`<span class="shtag">✨ Brillante</span>`:""}</div></div>`;
+h+=nxt?`<div class="mut" style="margin-top:14px">Próximo premio a las <b>${nxt[0]}</b> recargas: ${nxt[1]}</div><div class="pgb"><i style="width:${Math.min(100,mine/nxt[0]*100)}%"></i></div><div class="mut" style="font-size:12px">Te faltan ${nxt[0]-mine}</div>`:`<div class="mut" style="margin-top:14px">¡Completaste todas las recompensas!</div>`;
+h+=`</div><h3 class="ti lbh">Recompensas</h3>`;
+for(const t of TIERS){const got=mine>=t[0],done=t[0]===5?got:cl.has(t[0]);
+const act=t[0]===5?(got?`<span class="chip">${ic("check")}Activo</span>`:`<span class="mut">Faltan ${t[0]-mine}</span>`):done?`<span class="chip">${ic("check")}Reclamado</span>`:got?`<button class="cb" data-a="lbclaim" data-v="${t[0]}">Reclamar</button>`:`<span class="mut">Faltan ${t[0]-mine}</span>`;
+h+=`<div class="rwr ${got?"ok":""}"><span class="lv">${t[3]}</span><span class="tx"><b class="ti">${t[0]} recargas · ${t[1]}</b><span>${t[2]}</span></span>${act}</div>`}
+h+=`<h3 class="ti lbh">Top recargadores</h3>`;
+if(!lb)h+=`<div class="mut" style="margin-top:10px">Cargando ranking…</div>`;
+else if(lb.err)h+=`<div class="mut" style="margin-top:10px">No se pudo cargar el ranking: ${_e(lb.err)}</div>`;
+else if(!lb.top.length)h+=`<div class="mut" style="margin-top:10px">Aún no hay recargas entregadas. ¡Sé el primero!</div>`;
+else h+=lb.top.map(u=>`<div class="lbr ${u.me?"me":""}"><span class="pos ${u.rk<4?"p"+u.rk:""}">${u.rk}</span>${lbAv({avatar:u.a,name:u.n},u.c>=5)}<span class="nm"><b class="ti">${_e(u.n)}${u.me?" (tú)":""}</b>${u.c>=5?`<span class="shtag">✨ Brillante</span>`:""}</span><span class="ct ti">${u.c}<small>${u.c===1?"recarga":"recargas"}</small></span></div>`).join("");
+$("app").innerHTML=`<div class="pg"><button class="back" data-a="nav" data-v="profile">‹ Volver</button><h1 class="ti">Ranking</h1></div>`+h}
+async function lbClaim(t,id){let r;try{r=await sb.rpc("claim_reward",{p_tier:t,p_player_id:id||""})}catch(e){toast("No se pudo reclamar. Intenta de nuevo.",true);return}
+if(r.error){const m=r.error.message;toast(m.includes("ya_reclamado")?"Ya reclamaste este premio.":m.includes("no_alcanza")?"Aún no llegas a esas recargas.":m.includes("id_invalido")?"Revisa tu ID de Free Fire.":"No se pudo reclamar: "+m,true);return}
+ovClose();const d=r.data||{};toast(d.type==="edl"?"¡Recibiste 0.02 EDL!":"¡Premio reclamado! Tus "+d.qty+" diamantes van en camino.");await loadMe();if(me)drawTop();await loadLb()}
+function lbAsk(t){const x=TIERS.find(z=>z[0]===t);ovOpen(`<div class="ov"><div class="tk"><div class="tkt"><div class="tgm">PREMIO · ${t} RECARGAS</div><div class="tqt ti">${x[1]}</div><div class="tsb">Free Fire</div></div><div class="tbd"><label class="fl2"><span>ID de jugador de Free Fire</span><div class="inw"><input id="lbid" inputmode="numeric" placeholder="Tu ID" autocomplete="off"></div></label><button class="ovb" data-a="lbgo" data-v="${t}">Reclamar premio</button><button class="ovb g" data-a="ovclose">Cancelar</button></div></div></div>`)}
 function toast(t,err){const e=$("toast");e.textContent=t;e.className=err?"err":"";e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",3200)}
 function closeSplash(){const s=$("splash");if(s.classList.contains("open"))return;s.classList.add("open");setTimeout(()=>s.classList.add("out"),1100)}
 (function(){const br=$("br");[["DIAMOND",2.5],["RECHARGE",1.6]].forEach(([w,d0],r)=>{const l=document.createElement("div");if(r)l.className="c";[...w].forEach((ch,i)=>{const s=document.createElement("b");s.textContent=ch;s.style.animationDelay=(d0+i*.09)+"s";l.appendChild(s)});br.appendChild(l)});setTimeout(()=>$("splash").classList.add("go"),1500)})();
@@ -745,7 +803,7 @@ pf=null;pfu="";wph="";wh="";wc="";sdep=false;await loadMe();toast("Recarga envia
 finally{b.disabled=false;b.classList.remove("ld")}}
 const frm=x=>`${x.u} · desde ${edl("ex")}${money(Math.min(...x.p.map(p=>p[1])))}`;
 function home(){const R=ranked(),ff=R[0].x,hot=R[0].n>0;
-$("app").innerHTML=`<div class="sr">${ic("search")}<input id="q" placeholder="¿Qué juego quieres recargar?" value="${q}"></div>
+$("app").innerHTML=`${lbBanner()}<div class="sr">${ic("search")}<input id="q" placeholder="¿Qué juego quieres recargar?" value="${q}"></div>
 <div class="tb"><button data-a="tab" data-v="all" id="tAll">Todos</button><button data-a="tab" data-v="fav" id="tFav">Favoritos</button><span class="cn" id="cnt"></span></div>
 <div class="lst" id="gg"></div>
 ${rank()}`;
@@ -845,14 +903,14 @@ ${sdep?depPanel():""}
 const _e=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function profile(){const rw=(i,t,s,a,v)=>`<button class="row2" data-a="${a}"${v?` data-v="${v}"`:""}><span class="ico">${ic(i)}</span><span><b class="ti">${t}</b><span class="mut">${s}</span></span><span class="gx">${ic("chev")}</span></button>`;
 const tc=THM.find(x=>x[0]===(me.theme||"green"))||THM[0];
-$("app").innerHTML=`<div class="pc"><button class="av avb" data-a="avmenu" aria-label="Cambiar foto">${avHtml(me)}<i class="cam">${ic("cam")}</i></button><div><div class="ti pn1">${_e(me.name)}</div><div class="mut">${_e(me.email||mem.sess)}</div>${me.admin?`<span class="adm">Administrador</span>`:`<span class="adm cl">Cuenta de cliente</span>`}</div></div>
+$("app").innerHTML=`<div class="pc"><button class="av avb ${doneCnt()>=5?"gl":""}" data-a="avmenu" aria-label="Cambiar foto">${avHtml(me)}<i class="cam">${ic("cam")}</i></button><div><div class="ti pn1">${_e(me.name)}</div><div class="mut">${_e(me.email||mem.sess)}</div>${me.admin?`<span class="adm">Administrador</span>`:`<span class="adm cl">Cuenta de cliente</span>`}${doneCnt()>=5?` <span class="shtag">✨ Brillante</span>`:""}</div></div>
 <div class="kp"><div><b class="ti">${me.orders.filter(o=>o.st!=="cancel").length}</b><span>Recargas</span></div><div><b class="ti">${money(me.bal)}</b><span>Saldo EDL</span></div><div><b class="ti">${me.fav.length}</b><span>Favoritos</span></div></div>
-${rw("star","Mis favoritos","Tus juegos guardados","favs")}${rw("bell","Avisos","Novedades de tu cuenta","bell")}${me.admin?rw("lock","Panel de administrador","Usuarios, saldos y pedidos","nav","admin"):""}
+${rw("trophy","Ranking y recompensas","Sube de nivel y gana premios","lb")}${rw("star","Mis favoritos","Tus juegos guardados","favs")}${rw("bell","Avisos","Novedades de tu cuenta","bell")}${me.admin?rw("lock","Panel de administrador","Usuarios, saldos y pedidos","nav","admin"):""}
 <button class="row2" data-a="thmmenu"><span class="ico"><i class="dotc" style="background:${tc[2]}"></i></span><span><b class="ti">Tema predeterminado</b><span class="mut">${tc[1]}</span></span><span class="gx">${ic("chev")}</span></button>
 ${rw("x","Cerrar sesión","Salir de tu cuenta","logout")}<p class="mut" style="text-align:center;font-size:11px;margin:14px 0 0">Conectado a ${typeof SUPABASE_URL!=="undefined"?SUPABASE_URL.replace("https://","").split(".")[0]:"demo"}</p>`}
 function lockView(){$("app").innerHTML=`<div class="pn" style="text-align:center"><h3 class="ti">Inicia sesión</h3><p class="mut">Crea tu cuenta para ver tus pedidos, saldo y carrito.</p><button class="big" data-a="open" data-v="reg">Crear cuenta</button></div>`}
 function render(){applyTheme(me&&me.theme);applyMaint();drawTop();drawNav();
-if(view==="home")home();else if(view==="game")game();else if(view==="pay"&&me)payView();else if(!me)lockView();else if(view==="cart")cart();else if(view==="orders")orders();else if(view==="wallet")wallet();else if(view==="admin"&&me.admin)adminView();else profile();scrollTo(0,0)}
+if(view==="home")home();else if(view==="game")game();else if(view==="pay"&&me)payView();else if(!me)lockView();else if(view==="cart")cart();else if(view==="orders")orders();else if(view==="wallet")wallet();else if(view==="rank")lbView();else if(view==="admin"&&me.admin)adminView();else profile();scrollTo(0,0)}
 function openM(m){mode=m;setM();$("apass").type="password";$("eyeb").innerHTML=ic("eye");$("aerr").textContent="";$("modal").classList.add("on");setTimeout(()=>{const f=$(mode==="reg"?"aname":"amail");f&&f.focus&&f.focus()},60)}
 function setM(){const r=mode==="reg";$("tReg").classList.toggle("on",r);$("tLog").classList.toggle("on",!r);$("fname").style.display=r?"block":"none";$("smw").style.display=r?"flex":"none";$("ago").textContent=r?"Crear cuenta":"Entrar";$("at").textContent=r?"Crea tu cuenta":"Bienvenido de nuevo";$("as").textContent=r?"Recarga tus juegos en segundos. Es gratis y toma menos de un minuto.":"Entra para ver tus precios, tu saldo y tus pedidos.";$("swt").textContent=r?"¿Ya tienes cuenta?":"¿Aún no tienes cuenta?";$("swb").textContent=r?"Inicia sesión":"Crea una";$("apass").autocomplete=r?"new-password":"current-password"}
 async function go(){const b=$("ago");if(b.disabled)return;b.disabled=true;b.classList.add("ld");try{await go0()}finally{b.disabled=false;b.classList.remove("ld")}}
@@ -894,6 +952,10 @@ case"ntsend":{const g=i=>$(i).value.trim(),t=g("nt_t");if(!t){toast("Escribe un 
 case"pm":pm=v;game();break;
 case"proofpick":$("pff").click();break;
 case"saldosend":saldoSend();break;
+case"lb":view="rank";lb=null;render();loadLb();break;
+case"lbclaim":+v===10?lbClaim(10):lbAsk(+v);break;
+case"lbgo":lbClaim(+v,($("lbid")||{}).value||"");break;
+case"atab":atab=v;adminView();scrollTo(0,0);break;
 case"od":{const o=me.orders[+v];if(o)ticket(o);break}
 case"ovclose":ovClose();break;
 case"ovorders":ovClose();otab="buy";ofil="all";view="orders";render();break;
@@ -955,18 +1017,23 @@ async function loadAdm(){const [u,d,o,rv]=await Promise.all([sb.from("profiles")
 async function admDo(fn,args,msg){const {error}=await sb.rpc(fn,args);if(error){toast("Error: "+error.message,true);return}toast(msg);await loadAdm();adminView()}
 function uRows(){const l=adm.u.filter(x=>((x.email||"")+(x.name||"")).toLowerCase().includes(aq.toLowerCase()));
 return l.map(x=>`<div class="or"><div class="oi"><b>${esc(x.name)||"—"}${x.is_admin?" · admin":""}${x.banned?" · bloqueado":""}</b><span class="mut">${esc(x.email)}</span><span class="mut">${money(+x.balance)} ${edw()}</span></div><div style="display:grid;gap:6px"><button class="sbtn p" data-a="aadj" data-v="${x.id}">± EDL</button>${x.is_admin?"":`<button class="sbtn" data-a="aban" data-v="${x.id}">${x.banned?"Reactivar":"Expulsar"}</button>`}</div></div>`).join("")||'<div class="mut">Sin usuarios.</div>'}
+let atab="res";
+const ATABS=[["res","Resumen"],["jg","Juegos"],["cr","Créditos"],["mi","Miembros"],["rc","Recargas"],["pd","Pedidos"],["av","Avisos"]];
 function adminView(){if(!adm){$("app").innerHTML='<div class="pn mut">Cargando…</div>';loadAdm().then(adminView);return}
-$("app").innerHTML=`<div class="pg"><h1 class="ti">Admin</h1></div>
-<div class="stat3"><div>${ic("users")}<b class="ti">${adm.u.length}</b><span>Usuarios</span></div><div>${ic("wallet")}<b class="ti">${adm.d.length}</b><span>Depósitos</span></div><div>${ic("clock")}<b class="ti">${adm.o.length}</b><span>Pedidos</span></div></div>
-<div class="grp"><div class="gh"><b class="ti">Modo mantenimiento</b><span>${maint?"ACTIVO":"apagado"}</span></div><p class="mut" style="margin:0 0 10px;font-size:13px">Cuando está activo, todos ven "En mantenimiento" y solo tú puedes entrar.</p><button class="big${maint?"":" g"}" data-a="mtoggle" style="margin-top:0">${maint?"Desactivar mantenimiento":"Activar mantenimiento"}</button></div>
-<div class="grp"><div class="gh"><b class="ti">Juegos</b></div>${G.map(x=>`<div class="or"><div class="gt sm">${art(x)}</div><div class="oi"><b>${x.n}</b><span class="mut">${SOLD.has(x.k)?"AGOTADO":"Disponible"}</span></div><button class="sbtn ${SOLD.has(x.k)?"p":"bad"}" data-a="sold" data-v="${x.k}">${SOLD.has(x.k)?"Habilitar":"Marcar agotado"}</button></div>`).join("")}</div>
-<div class="grp"><div class="gh"><b class="ti">Precio del crédito</b></div><label class="fl2"><span>Saldo por 1 crédito</span><div class="inw"><input id="rateSaldoIn" inputmode="decimal" value="${RS}"></div></label><label class="fl2"><span>USDT por 1 crédito</span><div class="inw"><input id="rateUsdtIn" inputmode="decimal" value="${RU}"></div></label><button class="big" data-a="ratesave" style="margin-top:0">Guardar precio</button></div>
-<div class="grp"><div class="gh"><b class="ti">Pagos por saldo móvil</b><span>${adm.rv.length}</span></div>${adm.rv.map(o=>`<div class="or"><div class="oi"><b>${o.qty} ${esc(o.unit)} · ${esc(o.game_name)}</b><span class="mut">ID ${esc(o.player_id)} · Nombre: ${esc(o.pay_name||(o.profiles&&o.profiles.name))} (cuenta ${esc(o.profiles&&o.profiles.name)})</span><span class="mut">${(o.pay_amount||0).toLocaleString("es")} de saldo · desde ${esc(o.pay_phone)}</span></div><div class="acts2"><button class="sbtn" data-a="pvw" data-v="${o.id}">Ver captura</button><button class="sbtn p" data-a="padm" data-v="${o.id}">Admitir</button><button class="sbtn bad" data-a="pcan" data-v="${o.id}">Rechazar</button></div></div>`).join("")||'<div class="mut">Ninguno.</div>'}</div>
-<div class="grp"><div class="gh"><b class="ti">Depósitos por acreditar</b></div>${adm.d.map(d=>`<div class="or"><div class="oi"><b>${money(+d.amount)} EDL · ${esc(d.profiles&&d.profiles.name)}</b><span class="mut">${d.method==="saldo"?`${(d.saldo||0).toLocaleString("es")} de saldo · desde ${esc(d.phone)}`:`${money(+d.amount)} USDT · ${esc(d.tx_hash.slice(0,18))}…`}</span></div><div class="acts2">${d.proof?`<button class="sbtn" data-a="pvwd" data-v="${d.id}">Ver captura</button>`:""}<button class="sbtn p" data-a="adc" data-v="${d.id}">Acreditar</button><button class="sbtn bad" data-a="drej" data-v="${d.id}">Rechazar</button></div></div>`).join("")||'<div class="mut">Ninguno.</div>'}</div>
-<div class="grp"><div class="gh"><b class="ti">Pedidos por entregar</b></div>${adm.o.map(o=>`<div class="or"><div class="oi"><b>${o.qty} ${esc(o.unit)} · ${esc(o.game_name)}</b><span class="mut">ID ${esc(o.player_id)} · ${esc(o.profiles&&o.profiles.name)} · ${money(+o.price)} EDL${o.pay_method==="saldo"?" · saldo móvil":""}</span></div><div class="acts2"><button class="sbtn p" data-a="aod" data-v="${o.id}">Confirmar</button><button class="sbtn bad" data-a="ocan" data-v="${o.id}">Cancelar</button></div></div>`).join("")||'<div class="mut">Ninguno.</div>'}</div>
-<div class="grp"><div class="gh"><b class="ti">Enviar aviso</b></div><input class="in" id="nt_u" placeholder="Correo del usuario (vacío = todos)" autocomplete="off"><input class="in" id="nt_t" placeholder="Título" autocomplete="off"><input class="in" id="nt_b" placeholder="Mensaje (opcional)" autocomplete="off"><button class="big" data-a="ntsend" style="margin-top:0">Enviar aviso</button></div>
-<div class="grp"><div class="gh"><b class="ti">Usuarios</b></div><input class="in" id="aq" placeholder="Buscar por nombre o correo…" value="${esc(aq)}"><div id="ul">${uRows()}</div></div>`;
-$("aq").oninput=e=>{aq=e.target.value;$("ul").innerHTML=uRows()}}
+const cnt={mi:adm.u.length,rc:adm.d.length,pd:adm.rv.length+adm.o.length,jg:SOLD.size};
+const tabs=`<div class="atabs">${ATABS.map(t=>`<button class="${atab===t[0]?"on":""}" data-a="atab" data-v="${t[0]}">${t[1]}${cnt[t[0]]&&t[0]!=="mi"?`<em>${cnt[t[0]]}</em>`:""}</button>`).join("")}</div>`;
+const P={
+res:`<div class="stat3"><div data-a="atab" data-v="mi">${ic("users")}<b class="ti">${adm.u.length}</b><span>Usuarios</span></div><div data-a="atab" data-v="rc">${ic("wallet")}<b class="ti">${adm.d.length}</b><span>Depósitos</span></div><div data-a="atab" data-v="pd">${ic("clock")}<b class="ti">${adm.o.length}</b><span>Pedidos</span></div></div>
+<div class="grp"><div class="gh"><b class="ti">Modo mantenimiento</b><span>${maint?"ACTIVO":"apagado"}</span></div><p class="mut" style="margin:0 0 10px;font-size:13px">Cuando está activo, todos ven "En mantenimiento" y solo tú puedes entrar.</p><button class="big${maint?"":" g"}" data-a="mtoggle" style="margin-top:0">${maint?"Desactivar mantenimiento":"Activar mantenimiento"}</button></div>`,
+jg:`<div class="grp"><div class="gh"><b class="ti">Juegos</b></div>${G.map(x=>`<div class="or"><div class="gt sm">${art(x)}</div><div class="oi"><b>${x.n}</b><span class="mut">${SOLD.has(x.k)?"AGOTADO":"Disponible"}</span></div><button class="sbtn ${SOLD.has(x.k)?"p":"bad"}" data-a="sold" data-v="${x.k}">${SOLD.has(x.k)?"Habilitar":"Marcar agotado"}</button></div>`).join("")}</div>`,
+cr:`<div class="grp"><div class="gh"><b class="ti">Precio del crédito</b></div><label class="fl2"><span>Saldo por 1 crédito</span><div class="inw"><input id="rateSaldoIn" inputmode="decimal" value="${RS}"></div></label><label class="fl2"><span>USDT por 1 crédito</span><div class="inw"><input id="rateUsdtIn" inputmode="decimal" value="${RU}"></div></label><button class="big" data-a="ratesave" style="margin-top:0">Guardar precio</button></div>`,
+mi:`<div class="grp"><div class="gh"><b class="ti">Usuarios</b></div><input class="in" id="aq" placeholder="Buscar por nombre o correo…" value="${esc(aq)}"><div id="ul">${uRows()}</div></div>`,
+rc:`<div class="grp"><div class="gh"><b class="ti">Recargas de créditos por acreditar</b></div>${adm.d.map(d=>`<div class="or"><div class="oi"><b>${money(+d.amount)} EDL · ${esc(d.profiles&&d.profiles.name)}</b><span class="mut">${d.method==="saldo"?`${(d.saldo||0).toLocaleString("es")} de saldo · desde ${esc(d.phone)}`:`${money(+d.amount)} USDT · ${esc(d.tx_hash.slice(0,18))}…`}</span></div><div class="acts2">${d.proof?`<button class="sbtn" data-a="pvwd" data-v="${d.id}">Ver captura</button>`:""}<button class="sbtn p" data-a="adc" data-v="${d.id}">Acreditar</button><button class="sbtn bad" data-a="drej" data-v="${d.id}">Rechazar</button></div></div>`).join("")||'<div class="mut">Ninguno.</div>'}</div>`,
+pd:`<div class="grp"><div class="gh"><b class="ti">Pagos por saldo móvil por verificar</b><span>${adm.rv.length}</span></div>${adm.rv.map(o=>`<div class="or"><div class="oi"><b>${o.qty} ${esc(o.unit)} · ${esc(o.game_name)}</b><span class="mut">ID ${esc(o.player_id)} · Nombre: ${esc(o.pay_name||(o.profiles&&o.profiles.name))} (cuenta ${esc(o.profiles&&o.profiles.name)})</span><span class="mut">${(o.pay_amount||0).toLocaleString("es")} de saldo · desde ${esc(o.pay_phone)}</span></div><div class="acts2"><button class="sbtn" data-a="pvw" data-v="${o.id}">Ver captura</button><button class="sbtn p" data-a="padm" data-v="${o.id}">Admitir</button><button class="sbtn bad" data-a="pcan" data-v="${o.id}">Rechazar</button></div></div>`).join("")||'<div class="mut">Ninguno.</div>'}</div>
+<div class="grp"><div class="gh"><b class="ti">Pedidos por entregar</b></div>${adm.o.map(o=>`<div class="or"><div class="oi"><b>${o.qty} ${esc(o.unit)} · ${esc(o.game_name)}</b><span class="mut">ID ${esc(o.player_id)} · ${esc(o.profiles&&o.profiles.name)} · ${money(+o.price)} EDL${o.pay_method==="saldo"?" · saldo móvil":""}</span></div><div class="acts2"><button class="sbtn p" data-a="aod" data-v="${o.id}">Confirmar</button><button class="sbtn bad" data-a="ocan" data-v="${o.id}">Cancelar</button></div></div>`).join("")||'<div class="mut">Ninguno.</div>'}</div>`,
+av:`<div class="grp"><div class="gh"><b class="ti">Enviar aviso</b></div><input class="in" id="nt_u" placeholder="Correo del usuario (vacío = todos)" autocomplete="off"><input class="in" id="nt_t" placeholder="Título" autocomplete="off"><input class="in" id="nt_b" placeholder="Mensaje (opcional)" autocomplete="off"><button class="big" data-a="ntsend" style="margin-top:0">Enviar aviso</button></div>`};
+$("app").innerHTML=`<div class="pg"><h1 class="ti">Admin</h1></div>`+tabs+(P[atab]||P.res);
+if(atab==="mi"){$("aq").oninput=e=>{aq=e.target.value;$("ul").innerHTML=uRows()}}}
 </script>
 </body>
 </html>
