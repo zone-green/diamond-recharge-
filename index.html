@@ -727,12 +727,16 @@ return `<div class="pn"><h3 class="ti">Recargar créditos</h3>${tog}<div class="
 <label class="fl2"><span>Créditos a recargar</span><div class="inw">${edl("ex")}<input id="wc" inputmode="numeric" placeholder="Mínimo 5" value="${_e(wc)}" autocomplete="off"></div></label>
 <div class="chq">${[5,10,20,50].map(v=>`<button data-a="wcset" data-v="${v}" class="${n===v?"on":""}">${v}</button>`).join("")}</div>
 <div class="sinst">${need}</div>${who}
-<div class="fl2"><span>Captura de la transferencia</span><button class="upl" data-a="proofpick"><span class="upi">${ic("cam")}</span><span><b class="ti">${pf?"Captura lista":"Subir captura"}</b><span class="mut">${pf?"Toca para cambiarla":"Obligatoria"}</span></span></button>${pfu?`<img class="pfv" src="${pfu}" alt="Captura">`:""}<input type="file" id="pff" accept="image/*" hidden></div>
-<button class="big" id="wbtn" data-a="wsend" disabled>Continuar</button><p class="mut" style="font-size:12px;text-align:center;margin:10px 0 0">Tu recarga quedará en espera hasta que verifiquemos el pago.</p></div></div>`}
-function wcChk(){const b=$("wbtn");if(b)b.disabled=!(dsal()>=5&&pf&&(wm==="saldo"?/^\d{8,12}$/.test(wph.trim()):wh.trim().length>=10))}
+${sal?`<div class="fl2"><span>Captura de la transferencia</span><button class="upl" data-a="proofpick"><span class="upi">${ic("cam")}</span><span><b class="ti">${pf?"Captura lista":"Subir captura"}</b><span class="mut">${pf?"Toca para cambiarla":"Obligatoria"}</span></span></button>${pfu?`<img class="pfv" src="${pfu}" alt="Captura">`:""}<input type="file" id="pff" accept="image/*" hidden></div>`:""}
+<button class="big" id="wbtn" data-a="wsend" disabled>${sal?"Continuar":"Verificar pago"}</button><p class="mut" style="font-size:12px;text-align:center;margin:10px 0 0">${sal?"Tu recarga quedará en espera hasta que verifiquemos el pago.":"Los créditos se acreditan solos cuando la red confirma tu pago."}</p></div></div>`}
+function wcChk(){const b=$("wbtn");if(b)b.disabled=!(dsal()>=5&&(wm==="saldo"?(pf&&/^\d{8,12}$/.test(wph.trim())):/^0x[0-9a-fA-F]{64}$/.test(wh.trim())))}
 function wallet(){wallet0();if(sdep){const a=$("wc");if(a)a.oninput=()=>{wc=a.value.replace(/\D/g,"");wcChk()};const b=$("wph");if(b)b.oninput=()=>{wph=b.value;wcChk()};const c=$("wh");if(c)c.oninput=()=>{wh=c.value;wcChk()};const d=$("pff");if(d)d.onchange=pfFile;wcChk()}}
+async function usdtAuto(n){const h=wh.trim();let r;try{r=await sb.functions.invoke("usdt-verify",{body:{credits:n,hash:h}})}catch(e){toast("No se pudo verificar el pago. Intenta de nuevo.",true);return}
+if(r.error){toast("No se pudo verificar el pago: "+(r.error.message||"error"),true);return}
+const d=r.data||{};if(d.ok){wh="";wc="";sdep=false;await loadMe();toast("¡Listo! Se acreditaron "+d.credits+" créditos.");otab="dep";view="orders";render();return}
+toast(d.message||"No se pudo verificar el pago.",true)}
 async function walletSend(){const n=dsal(),b=$("wbtn");if(!b||b.disabled)return;b.disabled=true;b.classList.add("ld");
-try{const path=me.id+"/"+Date.now()+".jpg";
+try{if(wm!=="saldo"){await usdtAuto(n);return}const path=me.id+"/"+Date.now()+".jpg";
 const up=await sb.storage.from("proofs").upload(path,pf,{contentType:"image/jpeg"});
 if(up.error){toast("No se pudo subir la captura. Intenta de nuevo.",true);return}
 const r=wm==="saldo"?await sb.rpc("request_saldo_deposit",{p_credits:n,p_phone:wph.trim(),p_proof:path}):await sb.rpc("request_usdt_deposit",{p_credits:n,p_hash:wh.trim(),p_proof:path});
