@@ -284,6 +284,12 @@ nav button.on{background:linear-gradient(180deg,#3b7bff,#1f55d6);color:#fff;font
 .lbr.br{border-color:rgba(251,191,36,.45)}.lbr.me.br{box-shadow:0 0 18px rgba(251,191,36,.3)}
 .lbr{margin-top:11px}
 .or2{text-align:center;color:var(--muted);margin:16px 0 12px;font-weight:800}.ovb.gd{background:linear-gradient(180deg,#fde68a,#f59e0b);color:#2a1700;box-shadow:0 0 18px rgba(251,191,36,.5)}
+.premc{margin:14px 0;padding:16px;border-radius:22px;background:radial-gradient(circle at 100% 0%,rgba(251,191,36,.22),transparent 55%),linear-gradient(160deg,#1c1238,#0a0a1e);border:1.5px solid rgba(251,191,36,.5);box-shadow:0 0 22px rgba(251,191,36,.15)}.premc.on{box-shadow:0 0 28px rgba(251,191,36,.4)}
+.premc .pt{display:flex;gap:12px;align-items:center}.premc .pcr{font-size:34px;filter:drop-shadow(0 0 10px #fbbf24)}.premc .pt b{font-size:19px}
+.premc .gbtn{width:100%;margin-top:12px;animation:none;padding:12px}
+.premc .gbtn.wa{display:block;text-align:center;text-decoration:none;margin-top:14px;background:linear-gradient(180deg,#4ade80,#16a34a);color:#04200f;box-shadow:0 0 18px rgba(37,211,102,.5);padding:13px}
+.premc .pinf{margin-top:12px;display:grid;gap:6px;font-size:13.5px;color:#d5dcff}.premc .pinf b{color:#fde68a}
+.premc .pwarn{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.5);color:#fde68a;font-weight:700;font-size:13.5px}
 #toast.err{background:#35151a;border-color:var(--bad)}
 
 /* paneles de vidrio: se ve el fondo a través */
@@ -707,7 +713,7 @@ if(p.error||!p.data){if(me&&!(p.error&&p.error.code==="PGRST116"))return;me=null
 if(p.data.banned){manualOut=true;await sb.auth.signOut();me=null;toast("Tu cuenta fue bloqueada por el administrador.",true);return}
 let cart=[];try{cart=JSON.parse(localStorage.getItem("dr_cart_"+user.id)||"[]")}catch(e){}
 const rs=new Set((nr.data||[]).map(x=>x.notif_id));
-me={id:user.id,email:p.data.email,name:p.data.name||"Jugador",avatar:p.data.avatar||"",theme:p.data.theme||"green",bal:+p.data.balance,admin:p.data.is_admin,cart,fav:(f.data||[]).map(x=>x.game_key),orders:(o.data||[]).map(x=>({k:x.game_key,g:x.game_name,id:x.player_id,q:x.qty,u:x.unit,usd:+x.price,t:Date.parse(x.created_at),st:x.status==="done"?"done":x.status==="cancelled"?"cancel":x.status==="review"?"review":"run",pm:x.pay_method,pa:x.pay_amount,rf:x.refunded,oid:x.id,nm:x.player_name||x.nick||x.account_name||x.name||"",ut:x.delivered_at?Date.parse(x.delivered_at):(x.updated_at?Date.parse(x.updated_at):0)})),notifs:(nt.data||[]).map(x=>({id:x.id,t:x.title,b:x.body,at:Date.parse(x.created_at),read:rs.has(x.id)})),deps:(d.data||[]).map(x=>({a:+x.amount,h:x.tx_hash,t:Date.parse(x.created_at),s:x.status,m:x.method,sa:x.saldo}))}}
+me={id:user.id,email:p.data.email,name:p.data.name||"Jugador",avatar:p.data.avatar||"",theme:p.data.theme||"green",bal:+p.data.balance,admin:p.data.is_admin,prem:p.data.premium_until?Date.parse(p.data.premium_until):0,cart,fav:(f.data||[]).map(x=>x.game_key),orders:(o.data||[]).map(x=>({k:x.game_key,g:x.game_name,id:x.player_id,q:x.qty,u:x.unit,usd:+x.price,t:Date.parse(x.created_at),st:x.status==="done"?"done":x.status==="cancelled"?"cancel":x.status==="review"?"review":"run",pm:x.pay_method,pa:x.pay_amount,rf:x.refunded,oid:x.id,nm:x.player_name||x.nick||x.account_name||x.name||"",ut:x.delivered_at?Date.parse(x.delivered_at):(x.updated_at?Date.parse(x.updated_at):0)})),notifs:(nt.data||[]).map(x=>({id:x.id,t:x.title,b:x.body,at:Date.parse(x.created_at),read:rs.has(x.id)})),deps:(d.data||[]).map(x=>({a:+x.amount,h:x.tx_hash,t:Date.parse(x.created_at),s:x.status,m:x.method,sa:x.saldo}))}}
 async function boot(){await loadMe();await checkMaint();render();loadStats();setInterval(checkMaint,30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkMaint()});setInterval(()=>{if(me&&!document.hidden)loadMe().then(()=>{if(me){drawTop();if(view==="orders")orders()}})},60000)}
 window.addEventListener("focus",()=>{if(me)loadMe().then(()=>me?drawTop():render())});
 async function buy(items,fromCart){const {error}=await sb.rpc("place_order",{p_items:items.map(i=>({k:i.k,id:i.id,q:i.q}))});
@@ -786,6 +792,16 @@ function lbAsk(t){const x=TIERS.find(z=>z[0]===t),q=parseInt(x[1]),cv=CRV[t];ovO
 <b class="ti" style="font-size:18px">💎 Convertir en créditos</b><div class="mut" style="margin-top:4px">Recibes <b style="color:#fde68a">${cv} EDL</b> en tu saldo al instante.</div>
 <button class="ovb gd" data-a="lbconv" data-v="${t}">Convertir en ${cv} EDL</button>
 <button class="ovb g" data-a="ovclose">Cancelar</button></div></div></div>`)}
+const WA_NUM="5359348187";
+function premCard(){const on=me.prem>Date.now(),left=on?Math.ceil((me.prem-Date.now())/864e5):0,d=on?new Date(me.prem).toLocaleDateString("es",{day:"numeric",month:"long",year:"numeric"}):"";
+const msg=encodeURIComponent((on?"Hola, quiero renovar mi Premium en Diamond Recharge. ":"Hola, quiero activar el Premium en Diamond Recharge. ")+"Mi correo es "+(me.email||"")+".");
+const wa=`<a class="gbtn wa" href="https://wa.me/${WA_NUM}?text=${msg}" target="_blank" rel="noopener">💬 ${on?"Renovar por WhatsApp":"Activar por WhatsApp"}</a>`;
+return `<div class="premc ${on?"on":""}"><div class="pt"><span class="pcr">👑</span><div><b class="ti">${on?"Premium activo":"Hazte Premium"}</b><div class="mut">${on?"10% menos en todo hasta el "+d+" · te quedan "+left+(left===1?" día":" días"):"10% más barato en créditos y en saldo móvil"}</div></div></div>
+${on&&left<=5?`<div class="pwarn">⚠️ Tu Premium vence pronto. Escríbenos para renovarlo antes de que termine.</div>`:""}
+<div class="pinf"><div>⏳ Dura <b>30 días</b></div><div>🔁 <b>No se renueva solo</b>: al vencer vuelves a los precios normales</div><div>💬 Se activa escribiendo por WhatsApp Business al <b>+53 59348187</b></div></div>${wa}</div>`}
+async function premBuy(){if(!confirm((me.prem>Date.now()?"¿Renovar":"¿Activar")+" Premium por "+PREM.price+" EDL ("+PREM.days+" días)?"))return;let r;try{r=await sb.rpc("buy_premium")}catch(e){toast("No se pudo activar Premium.",true);return}
+if(r.error){const m=r.error.message;toast(m.includes("saldo")?"Saldo insuficiente. Ve a Wallet para depositar.":m.includes("bloqueada")?"Tu cuenta está bloqueada.":"No se pudo activar Premium: "+m,true);return}
+await loadMe();toast("¡Listo! Ya tienes Premium: 10% menos en todo.");render()}
 function toast(t,err){const e=$("toast");e.textContent=t;e.className=err?"err":"";e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",3200)}
 function closeSplash(){const s=$("splash");if(s.classList.contains("open"))return;s.classList.add("open");setTimeout(()=>s.classList.add("out"),1100)}
 (function(){const br=$("br");[["DIAMOND",2.5],["RECHARGE",1.6]].forEach(([w,d0],r)=>{const l=document.createElement("div");if(r)l.className="c";[...w].forEach((ch,i)=>{const s=document.createElement("b");s.textContent=ch;s.style.animationDelay=(d0+i*.09)+"s";l.appendChild(s)});br.appendChild(l)});setTimeout(()=>$("splash").classList.add("go"),1500)})();
@@ -824,17 +840,17 @@ let wm="usdt",wc="",wph="",wh="";
 const dsal=()=>{const n=parseInt(wc,10);return Number.isFinite(n)?n:0};
 function depPanel(){const n=dsal(),sal=wm==="saldo";
 const tog=`<div class="pms" style="margin-bottom:14px"><button class="${sal?"":"on"}" data-a="wm" data-v="usdt">USDT</button><button class="${sal?"on":""}" data-a="wm" data-v="saldo">Saldo móvil</button></div>`;
-const need=sal?`${n>=5?`Envía <b>${Math.round(n*RS).toLocaleString("es")} de saldo</b> a este número:`:"Escribe al menos 5 créditos ("+Math.round(5*RS).toLocaleString("es")+" de saldo) para ver cuánto enviar al número:"}<div class="snum"><b class="ti">${SALDO_NUM}</b><button class="sbtn" data-a="copynum">Copiar</button></div>`
-:`${n>=5?`Envía <b>${+(n*RU).toFixed(2)} USDT</b> a esta dirección:`:"Escribe al menos 5 créditos ("+(5*RU)+" USDT) para ver cuánto enviar:"}<div class="addr">${ADDR}</div><button class="sbtn" data-a="copy">Copiar dirección</button><div class="mut" style="font-size:12px;margin-top:8px">Confirma la red con soporte antes de enviar: una red equivocada puede perder los fondos.</div>`;
+const need=sal?`${n>=1?`Envía <b>${Math.round(n*RS).toLocaleString("es")} de saldo</b> a este número:`:"Escribe al menos 1 crédito ("+Math.round(RS).toLocaleString("es")+" de saldo) para ver cuánto enviar al número:"}<div class="snum"><b class="ti">${SALDO_NUM}</b><button class="sbtn" data-a="copynum">Copiar</button></div>`
+:`${n>=1?`Envía <b>${+(n*RU).toFixed(2)} USDT</b> a esta dirección:`:"Escribe al menos 1 crédito ("+(+RU)+" USDT) para ver cuánto enviar:"}<div class="addr">${ADDR}</div><button class="sbtn" data-a="copy">Copiar dirección</button><div class="mut" style="font-size:12px;margin-top:8px">Confirma la red con soporte antes de enviar: una red equivocada puede perder los fondos.</div>`;
 const who=sal?`<label class="fl2"><span>Número desde el que envías</span><div class="inw">${ic("user")}<input id="wph" inputmode="numeric" placeholder="Ej: 53123456" value="${_e(wph)}" autocomplete="off"></div></label>`
 :`<label class="fl2"><span>Hash de la transacción</span><div class="inw">${ic("lock")}<input id="wh" placeholder="Pega el hash" value="${_e(wh)}" autocomplete="off"></div></label>`;
-return `<div class="pn"><h3 class="ti">Recargar créditos</h3>${tog}<div class="spn" style="margin-top:0"><div class="mut" style="margin-bottom:8px">${sal?"1 crédito (EDL) = "+RS+" de saldo móvil":"1 crédito (EDL) = "+RU+" USDT"} · mínimo 5 créditos</div>
-<label class="fl2"><span>Créditos a recargar</span><div class="inw">${edl("ex")}<input id="wc" inputmode="numeric" placeholder="Mínimo 5" value="${_e(wc)}" autocomplete="off"></div></label>
+return `<div class="pn"><h3 class="ti">Recargar créditos</h3>${tog}<div class="spn" style="margin-top:0"><div class="mut" style="margin-bottom:8px">${sal?"1 crédito (EDL) = "+RS+" de saldo móvil":"1 crédito (EDL) = "+RU+" USDT"} · desde 1 crédito</div>
+<label class="fl2"><span>Créditos a recargar</span><div class="inw">${edl("ex")}<input id="wc" inputmode="numeric" placeholder="Desde 1" value="${_e(wc)}" autocomplete="off"></div></label>
 <div class="chq">${[5,10,20,50].map(v=>`<button data-a="wcset" data-v="${v}" class="${n===v?"on":""}">${v}</button>`).join("")}</div>
 <div class="sinst">${need}</div>${who}
 ${sal?`<div class="fl2"><span>Captura de la transferencia</span><button class="upl" data-a="proofpick"><span class="upi">${ic("cam")}</span><span><b class="ti">${pf?"Captura lista":"Subir captura"}</b><span class="mut">${pf?"Toca para cambiarla":"Obligatoria"}</span></span></button>${pfu?`<img class="pfv" src="${pfu}" alt="Captura">`:""}<input type="file" id="pff" accept="image/*" hidden></div>`:""}
 <button class="big" id="wbtn" data-a="wsend" disabled>${sal?"Continuar":"Verificar pago"}</button><p class="mut" style="font-size:12px;text-align:center;margin:10px 0 0">${sal?"Tu recarga quedará en espera hasta que verifiquemos el pago.":"Los créditos se acreditan solos cuando la red confirma tu pago."}</p></div></div>`}
-function wcChk(){const b=$("wbtn");if(b)b.disabled=!(dsal()>=5&&(wm==="saldo"?(pf&&/^\d{8,12}$/.test(wph.trim())):/^0x[0-9a-fA-F]{64}$/.test(wh.trim())))}
+function wcChk(){const b=$("wbtn");if(b)b.disabled=!(dsal()>=1&&(wm==="saldo"?(pf&&/^\d{8,12}$/.test(wph.trim())):/^0x[0-9a-fA-F]{64}$/.test(wh.trim())))}
 function wallet(){wallet0();if(sdep){const a=$("wc");if(a)a.oninput=()=>{wc=a.value.replace(/\D/g,"");wcChk()};const b=$("wph");if(b)b.oninput=()=>{wph=b.value;wcChk()};const c=$("wh");if(c)c.oninput=()=>{wh=c.value;wcChk()};const d=$("pff");if(d)d.onchange=pfFile;wcChk()}}
 async function usdtAuto(n){const h=wh.trim();let r;try{r=await sb.functions.invoke("usdt-verify",{body:{credits:n,hash:h}})}catch(e){toast("No se pudo verificar el pago. Intenta de nuevo.",true);return}
 if(r.error){toast("No se pudo verificar el pago: "+(r.error.message||"error"),true);return}
@@ -845,7 +861,7 @@ try{if(wm!=="saldo"){await usdtAuto(n);return}const path=me.id+"/"+Date.now()+".
 const up=await sb.storage.from("proofs").upload(path,pf,{contentType:"image/jpeg"});
 if(up.error){toast("No se pudo subir la captura. Intenta de nuevo.",true);return}
 const r=wm==="saldo"?await sb.rpc("request_saldo_deposit",{p_credits:n,p_phone:wph.trim(),p_proof:path}):await sb.rpc("request_usdt_deposit",{p_credits:n,p_hash:wh.trim(),p_proof:path});
-if(r.error){const m=r.error.message;toast(m.includes("minimo")?"El mínimo es 5 créditos.":m.includes("telefono")?"Revisa el número desde el que envías.":m.includes("hash")?"Revisa el hash (o ya fue enviado antes).":m.includes("bloqueada")?"Tu cuenta está bloqueada.":"No se pudo enviar la recarga.",true);return}
+if(r.error){const m=r.error.message;toast(m.includes("minimo")?"El mínimo es 1 crédito.":m.includes("telefono")?"Revisa el número desde el que envías.":m.includes("hash")?"Revisa el hash (o ya fue enviado antes).":m.includes("bloqueada")?"Tu cuenta está bloqueada.":"No se pudo enviar la recarga.",true);return}
 pf=null;pfu="";wph="";wh="";wc="";sdep=false;await loadMe();toast("Recarga enviada. Verificaremos tu pago.");otab="dep";view="orders";render()}
 finally{b.disabled=false;b.classList.remove("ld")}}
 const frm=x=>`${x.u} · desde ${edl("ex")}${money(Math.min(...x.p.map(p=>p[1])))}`;
@@ -861,7 +877,7 @@ $("cnt").textContent=l.length+" juegos";$("tAll").className=tab==="all"?"on":"";
 $("gg").innerHTML=l.map(x=>`<div class="gr" data-a="game" data-v="${x.k}"><div class="gt">${art(x)}</div><div class="gi"><b class="ti">${x.n}</b><span>${frm(x)}</span>${SOLD.has(x.k)?`<span class="chip bad" style="align-self:flex-start;margin-top:4px">Agotado</span>`:""}</div><button class="st ${fav.includes(x.k)?"on":""}" data-a="fav" data-v="${x.k}">${ic("star")}</button><span class="chv">${ic("chev")}</span></div>`).join("")||`<div class="mut">No hay juegos aquí.</div>`}
 const bag=()=>`<svg class="bag" viewBox="0 0 24 24"><path d="M8.6 2.5h6.8l-1.7 3.2h-3.4z" fill="#fff"/><path d="M9.4 6.6C6 9.2 4.2 12.4 4.2 15.6a5.2 5.2 0 005.2 5.2h5.2a5.2 5.2 0 005.2-5.2c0-3.2-1.8-6.4-5.2-9z" fill="#fff"/><text x="12" y="18" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0b5a2a" font-family="Arial,Helvetica,sans-serif">$</text></svg>`;
 let maint=false,mtOn=false;
-async function checkMaint(){try{const {data,error}=await sb.rpc("get_maintenance");if(!error)maint=data===true;const s=await sb.rpc("get_soldout");if(!s.error&&Array.isArray(s.data))SOLD=new Set(s.data);const r=await sb.rpc("get_rates");if(!r.error&&r.data){RS=+r.data.saldo||280;RU=+r.data.usdt||1}}catch(e){}applyMaint()}
+async function checkMaint(){try{const {data,error}=await sb.rpc("get_maintenance");if(!error)maint=data===true;const s=await sb.rpc("get_soldout");if(!s.error&&Array.isArray(s.data))SOLD=new Set(s.data);const r=await sb.rpc("get_rates");if(!r.error&&r.data){RS=+r.data.saldo||280;RU=+r.data.usdt||1}const pr=await sb.rpc("get_premium");if(!pr.error&&pr.data){PREM={price:+pr.data.price||3,days:+pr.data.days||30}}}catch(e){}applyMaint()}
 function applyMaint(){const blocked=maint&&!(me&&me.admin),el=$("mt");
 if(blocked&&!mtOn){mtOn=true;el.classList.add("on");el.classList.add("man")}
 else if(!blocked&&mtOn){mtOn=false;el.classList.remove("man");el.classList.remove("on")}
@@ -952,11 +968,13 @@ function profile(){const rw=(i,t,s,a,v)=>`<button class="row2" data-a="${a}"${v?
 const tc=THM.find(x=>x[0]===(me.theme||"green"))||THM[0];
 $("app").innerHTML=`<div class="pc"><button class="av avb ${doneCnt()>=5?"gl":""}" data-a="avmenu" aria-label="Cambiar foto">${avHtml(me)}<i class="cam">${ic("cam")}</i></button><div><div class="ti pn1 ${doneCnt()>=5?"gnm":""}">${_e(me.name)}</div><div class="mut">${_e(me.email||mem.sess)}</div>${me.admin?`<span class="adm">Administrador</span>`:`<span class="adm cl">Cuenta de cliente</span>`}${doneCnt()>=5?` <span class="shtag">👑 Brillante</span>`:""}</div></div>
 <div class="kp"><div><b class="ti">${me.orders.filter(o=>o.st!=="cancel").length}</b><span>Recargas</span></div><div><b class="ti">${money(me.bal)}</b><span>Saldo EDL</span></div><div><b class="ti">${me.fav.length}</b><span>Favoritos</span></div></div>
-${rw("trophy","Ranking y recompensas","Sube de nivel y gana premios","lb")}${rw("star","Mis favoritos","Tus juegos guardados","favs")}${rw("bell","Avisos","Novedades de tu cuenta","bell")}${me.admin?rw("lock","Panel de administrador","Usuarios, saldos y pedidos","nav","admin"):""}
+${premCard()}${rw("trophy","Ranking y recompensas","Sube de nivel y gana premios","lb")}${rw("star","Mis favoritos","Tus juegos guardados","favs")}${rw("bell","Avisos","Novedades de tu cuenta","bell")}${me.admin?rw("lock","Panel de administrador","Usuarios, saldos y pedidos","nav","admin"):""}
 <button class="row2" data-a="thmmenu"><span class="ico"><i class="dotc" style="background:${tc[2]}"></i></span><span><b class="ti">Tema predeterminado</b><span class="mut">${tc[1]}</span></span><span class="gx">${ic("chev")}</span></button>
 ${rw("x","Cerrar sesión","Salir de tu cuenta","logout")}<p class="mut" style="text-align:center;font-size:11px;margin:14px 0 0">Conectado a ${typeof SUPABASE_URL!=="undefined"?SUPABASE_URL.replace("https://","").split(".")[0]:"demo"}</p>`}
 function lockView(){$("app").innerHTML=`<div class="pn" style="text-align:center"><h3 class="ti">Inicia sesión</h3><p class="mut">Crea tu cuenta para ver tus pedidos, saldo y carrito.</p><button class="big" data-a="open" data-v="reg">Crear cuenta</button></div>`}
-function render(){applyTheme(me&&me.theme);applyMaint();drawTop();drawNav();
+let PREM={price:3,days:30};
+function applyPrem(){const on=!!(me&&me.prem>Date.now());for(const x of G){if(!x.p0)x.p0=x.p.map(r=>r.slice());x.p.forEach((r,i)=>{const b=x.p0[i][1];r[1]=on?Math.round(b*90+1e-9)/100:b})}}
+function render(){applyPrem();applyTheme(me&&me.theme);applyMaint();drawTop();drawNav();
 if(view==="home")home();else if(view==="game")game();else if(view==="pay"&&me)payView();else if(!me)lockView();else if(view==="cart")cart();else if(view==="orders")orders();else if(view==="wallet")wallet();else if(view==="rank")lbView();else if(view==="admin"&&me.admin)adminView();else profile();scrollTo(0,0)}
 function openM(m){mode=m;setM();$("apass").type="password";$("eyeb").innerHTML=ic("eye");$("aerr").textContent="";$("modal").classList.add("on");setTimeout(()=>{const f=$(mode==="reg"?"aname":"amail");f&&f.focus&&f.focus()},60)}
 function setM(){const r=mode==="reg";$("tReg").classList.toggle("on",r);$("tLog").classList.toggle("on",!r);$("fname").style.display=r?"block":"none";$("smw").style.display=r?"flex":"none";$("ago").textContent=r?"Crear cuenta":"Entrar";$("at").textContent=r?"Crea tu cuenta":"Bienvenido de nuevo";$("as").textContent=r?"Recarga tus juegos en segundos. Es gratis y toma menos de un minuto.":"Entra para ver tus precios, tu saldo y tus pedidos.";$("swt").textContent=r?"¿Ya tienes cuenta?":"¿Aún no tienes cuenta?";$("swb").textContent=r?"Inicia sesión":"Crea una";$("apass").autocomplete=r?"new-password":"current-password"}
@@ -1004,6 +1022,9 @@ case"lbclaim":+v===10?lbClaim(10):lbAsk(+v);break;
 case"lbgo":lbClaim(+v,($("lbid")||{}).value||"","id");break;
 case"lbconv":lbClaim(+v,"","credit");break;
 case"atab":atab=v;adminView();scrollTo(0,0);break;
+case"prembuy":await premBuy();break;
+case"aprem":{const d=parseInt(prompt("Días de Premium a dar (0 para quitarlo):","30"),10);if(!Number.isFinite(d))return;await admDo("admin_set_premium",{p_user:v,p_days:d},d>0?"Premium activado":"Premium quitado");break}
+case"premsave":{const a=parseFloat(String($("premPriceIn").value).replace(",",".")),d=parseInt($("premDaysIn").value,10);if(!(a>=0)||!(d>0)){toast("Escribe un precio y los días.",true);break}const r=await sb.rpc("admin_set_premium_cfg",{p_price:a,p_days:d});if(r.error){toast("No se pudo guardar: "+r.error.message,true);break}PREM={price:a,days:d};toast("Premium: "+a+" EDL por "+d+" días");adminView();break}
 case"od":{const o=me.orders[+v];if(o)ticket(o);break}
 case"ovclose":ovClose();break;
 case"ovorders":ovClose();otab="buy";ofil="all";view="orders";render();break;
@@ -1064,7 +1085,7 @@ loadStats();setInterval(()=>{if(view==="home"&&document.activeElement.id!=="q"){
 async function loadAdm(){const [u,d,o,rv]=await Promise.all([sb.from("profiles").select("*").order("created_at",{ascending:false}),sb.from("deposits").select("*,profiles(name,email)").eq("status","pending").order("created_at"),sb.from("orders").select("*,profiles(name,email)").eq("status","run").order("created_at"),sb.from("orders").select("*,profiles(name,email)").eq("status","review").order("created_at")]);adm={u:u.data||[],d:d.data||[],o:o.data||[],rv:rv.data||[]}}
 async function admDo(fn,args,msg){const {error}=await sb.rpc(fn,args);if(error){toast("Error: "+error.message,true);return}toast(msg);await loadAdm();adminView()}
 function uRows(){const l=adm.u.filter(x=>((x.email||"")+(x.name||"")).toLowerCase().includes(aq.toLowerCase()));
-return l.map(x=>`<div class="or"><div class="oi"><b>${esc(x.name)||"—"}${x.is_admin?" · admin":""}${x.banned?" · bloqueado":""}</b><span class="mut">${esc(x.email)}</span><span class="mut">${money(+x.balance)} ${edw()}</span></div><div style="display:grid;gap:6px"><button class="sbtn p" data-a="aadj" data-v="${x.id}">± EDL</button>${x.is_admin?"":`<button class="sbtn" data-a="aban" data-v="${x.id}">${x.banned?"Reactivar":"Expulsar"}</button>`}</div></div>`).join("")||'<div class="mut">Sin usuarios.</div>'}
+return l.map(x=>`<div class="or"><div class="oi"><b>${esc(x.name)||"—"}${x.is_admin?" · admin":""}${x.banned?" · bloqueado":""}${x.premium_until&&Date.parse(x.premium_until)>Date.now()?" · 👑 premium":""}</b><span class="mut">${esc(x.email)}</span><span class="mut">${money(+x.balance)} ${edw()}</span></div><div style="display:grid;gap:6px"><button class="sbtn p" data-a="aadj" data-v="${x.id}">± EDL</button><button class="sbtn" data-a="aprem" data-v="${x.id}">Premium</button>${x.is_admin?"":`<button class="sbtn" data-a="aban" data-v="${x.id}">${x.banned?"Reactivar":"Expulsar"}</button>`}</div></div>`).join("")||'<div class="mut">Sin usuarios.</div>'}
 let atab="res";
 const ATABS=[["res","Resumen"],["jg","Juegos"],["cr","Créditos"],["mi","Miembros"],["rc","Recargas"],["pd","Pedidos"],["av","Avisos"]];
 function adminView(){if(!adm){$("app").innerHTML='<div class="pn mut">Cargando…</div>';loadAdm().then(adminView);return}
