@@ -792,13 +792,13 @@ function lbAsk(t){const x=TIERS.find(z=>z[0]===t),q=parseInt(x[1]),cv=CRV[t];ovO
 <b class="ti" style="font-size:18px">💎 Convertir en créditos</b><div class="mut" style="margin-top:4px">Recibes <b style="color:#fde68a">${cv} EDL</b> en tu saldo al instante.</div>
 <button class="ovb gd" data-a="lbconv" data-v="${t}">Convertir en ${cv} EDL</button>
 <button class="ovb g" data-a="ovclose">Cancelar</button></div></div></div>`)}
-const WA_NUM="5359348187";
+const WA_NUM="5351417231";
 function premCard(){const on=me.prem>Date.now(),left=on?Math.ceil((me.prem-Date.now())/864e5):0,d=on?new Date(me.prem).toLocaleDateString("es",{day:"numeric",month:"long",year:"numeric"}):"";
 const msg=encodeURIComponent((on?"Hola, quiero renovar mi Premium en Diamond Recharge. ":"Hola, quiero activar el Premium en Diamond Recharge. ")+"Mi correo es "+(me.email||"")+".");
 const wa=`<a class="gbtn wa" href="https://wa.me/${WA_NUM}?text=${msg}" target="_blank" rel="noopener">💬 ${on?"Renovar por WhatsApp":"Activar por WhatsApp"}</a>`;
 return `<div class="premc ${on?"on":""}"><div class="pt"><span class="pcr">👑</span><div><b class="ti">${on?"Premium activo":"Hazte Premium"}</b><div class="mut">${on?"10% menos en todo hasta el "+d+" · te quedan "+left+(left===1?" día":" días"):"10% más barato en créditos y en saldo móvil"}</div></div></div>
 ${on&&left<=5?`<div class="pwarn">⚠️ Tu Premium vence pronto. Escríbenos para renovarlo antes de que termine.</div>`:""}
-<div class="pinf"><div>⏳ Dura <b>30 días</b></div><div>🔁 <b>No se renueva solo</b>: al vencer vuelves a los precios normales</div><div>💬 Se activa escribiendo por WhatsApp Business al <b>+53 59348187</b></div></div>${wa}</div>`}
+<div class="pinf"><div>⏳ Dura <b>30 días</b></div><div>🔁 <b>No se renueva solo</b>: al vencer vuelves a los precios normales</div><div>💬 Se activa escribiendo por WhatsApp Business al <b>+53 51417231</b></div></div>${wa}</div>`}
 async function premBuy(){if(!confirm((me.prem>Date.now()?"¿Renovar":"¿Activar")+" Premium por "+PREM.price+" EDL ("+PREM.days+" días)?"))return;let r;try{r=await sb.rpc("buy_premium")}catch(e){toast("No se pudo activar Premium.",true);return}
 if(r.error){const m=r.error.message;toast(m.includes("saldo")?"Saldo insuficiente. Ve a Wallet para depositar.":m.includes("bloqueada")?"Tu cuenta está bloqueada.":"No se pudo activar Premium: "+m,true);return}
 await loadMe();toast("¡Listo! Ya tienes Premium: 10% menos en todo.");render()}
