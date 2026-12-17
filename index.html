@@ -290,6 +290,28 @@ nav button.on{background:linear-gradient(180deg,#3b7bff,#1f55d6);color:#fff;font
 .premc .gbtn.wa{display:block;text-align:center;text-decoration:none;margin-top:14px;background:linear-gradient(180deg,#4ade80,#16a34a);color:#04200f;box-shadow:0 0 18px rgba(37,211,102,.5);padding:13px}
 .premc .pinf{margin-top:12px;display:grid;gap:6px;font-size:13.5px;color:#d5dcff}.premc .pinf b{color:#fde68a}
 .premc .pwarn{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.5);color:#fde68a;font-weight:700;font-size:13.5px}
+
+.hbar{position:relative;border-radius:28px;overflow:hidden;padding:2px;isolation:isolate;margin:8px 0 14px;box-shadow:0 0 24px rgba(var(--ar),.28)}
+.hbar::before{content:"";position:absolute;left:50%;top:50%;width:max(300%,520px);aspect-ratio:1;translate:-50% -50%;z-index:-1;background:conic-gradient(rgba(var(--ar),.18) 0 62%,var(--a1) 80%,#fff 90%,var(--a2) 94%,rgba(var(--ar),.18) 100%);animation:hrot 3.4s linear infinite}
+@keyframes hrot{to{transform:rotate(360deg)}}
+.hin{position:relative;display:flex;align-items:center;gap:14px;padding:10px 14px 10px 10px;border-radius:26px;background:linear-gradient(180deg,#0d1f16,#07110b)}
+.hin h1,.hin h2{margin:0;font-size:28px;text-shadow:0 0 14px rgba(var(--ar),.55)}
+.hb{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;background:radial-gradient(circle at 30% 25%,rgba(var(--ar),.35),#0a150f 70%);border:1.5px solid rgba(var(--ar),.6);box-shadow:0 0 16px rgba(var(--ar),.5),inset 0 0 12px rgba(var(--ar),.25)}
+.hb .i{width:26px;height:26px;stroke-width:2.6}.hb:active{transform:scale(.93)}
+.sc{margin:22px 0 10px}.sci{flex-direction:column;gap:4px;padding:18px 14px;text-align:center}
+.sl{letter-spacing:.28em;font-weight:800;font-size:12.5px;color:var(--muted)}
+.sn{font-size:48px;font-weight:900;line-height:1.05;background:linear-gradient(180deg,#fff,var(--a2) 60%,var(--a1));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 14px rgba(var(--ar),.55))}
+.ss{font-size:13px;color:var(--muted)}
+.sh{margin-top:10px;display:inline-flex;gap:6px;align-items:center;padding:6px 14px;border-radius:999px;font-size:13px;background:rgba(var(--ar),.12);border:1px solid rgba(var(--ar),.4)}.sh b{color:var(--a2);font-size:15px}.sh i{font-style:normal;color:var(--muted)}
+.big{overflow:hidden;box-shadow:0 0 0 1px rgba(var(--ar),.65),0 0 24px rgba(var(--ar),.6),0 8px 0 rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.55)!important;animation:gpulse 2.4s ease-in-out infinite}
+.big.g{box-shadow:0 0 0 1px rgba(251,191,36,.7),0 0 24px rgba(251,191,36,.55),0 8px 0 rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.55)!important}
+@keyframes gpulse{50%{filter:brightness(1.12) saturate(1.1)}}
+.big::before,.gbtn::before,.ovb:not(.g)::before{content:"";position:absolute;top:-20%;left:-70%;width:34%;height:140%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-22deg);animation:swp 3.4s ease-in-out infinite;pointer-events:none}
+@keyframes swp{0%,55%{left:-70%}100%{left:135%}}
+.big:disabled{animation:none;box-shadow:none!important}.big:disabled::before,.big.ld::before{display:none}
+.big:active,.ovb:active,.gbtn:active{transform:translateY(3px) scale(.985)}
+.ovb,.gbtn{position:relative;overflow:hidden}
+.ovb:not(.g){box-shadow:0 0 0 1px rgba(var(--ar),.65),0 0 24px rgba(var(--ar),.55),0 8px 0 rgba(0,0,0,.25)}
 #toast.err{background:#35151a;border-color:var(--bad)}
 
 /* paneles de vidrio: se ve el fondo a través */
@@ -743,7 +765,7 @@ const dts=new Date(o.t),fd=dts.toLocaleDateString("es",{day:"numeric",month:"sho
 const secs=done&&o.ut&&o.ut>o.t?Math.round((o.ut-o.t)/1000):0;
 const no=o.oid?"DR-"+new Date(o.t).getFullYear()+"-"+String(o.oid).replace(/-/g,"").slice(0,6).toUpperCase():"DR-"+new Date(o.t).getFullYear()+"-"+String(o.t).slice(-6);
 window._tkno=no;window._tkid=o.id;
-ovOpen(`<div class="ov"><div class="ovh"><button data-a="ovclose">${ic("back")}</button><h2 class="ti">Comprobante</h2></div>
+ovOpen(`<div class="ov">${hdr("Comprobante",'data-a="ovclose"')}
 <div class="tk"><div class="tkt"><div class="tkb"><span class="brand">${edl("gm")}Diamond Recharge</span><span class="bst ${cl==="d"?"":cl}"><i></i>${lbl}</span></div>
 <div class="rg ${cl}"><div class="rgi">${packImg(o.k,o.q)}</div>${done?`<span class="ckb">${ic("check")}</span>`:""}</div>
 <div class="tgm">${x.n.toUpperCase().replace(/ /g,"-")}</div><div class="tqt ti">${o.q.toLocaleString("es")} ${o.u}</div>
@@ -779,7 +801,7 @@ if(!lb)h+=`<div class="mut" style="margin-top:10px">Cargando ranking…</div>`;
 else if(lb.err)h+=`<div class="mut" style="margin-top:10px">No se pudo cargar el ranking: ${_e(lb.err)}</div>`;
 else if(!lb.top.length)h+=`<div class="mut" style="margin-top:10px">Aún no hay recargas entregadas. ¡Sé el primero!</div>`;
 else h+=lb.top.map(u=>`<div class="lbr ${u.me?"me":""} ${u.c>=5?"br":""}"><span class="pos ${u.rk<4?"p"+u.rk:""}">${u.rk}</span>${lbAv({avatar:u.a,name:u.n},u.c>=5)}<span class="nm"><b class="ti ${u.c>=5?"gnm":""}">${_e(u.n)}${u.me?" (tú)":""}</b>${u.c>=5?`<span class="shtag">👑 Brillante</span>`:""}</span><span class="ct ti">${u.c}<small>${u.c===1?"recarga":"recargas"}</small></span></div>`).join("");
-$("app").innerHTML=`<div class="pg"><button class="back" data-a="nav" data-v="profile">‹ Volver</button><h1 class="ti">Ranking</h1></div>`+h}
+$("app").innerHTML=hdr("Ranking",'data-a="nav" data-v="profile"')+h}
 const CRV={20:0.96,40:1.92,60:2.69,80:4.36,100:8.24};
 async function lbClaim(t,id,mode){let r;try{r=await sb.rpc("claim_reward",{p_tier:t,p_player_id:id||"",p_mode:mode||"id"})}catch(e){toast("No se pudo reclamar. Intenta de nuevo.",true);return}
 if(r.error){const m=r.error.message;toast(m.includes("ya_reclamado")?"Ya reclamaste este premio.":m.includes("no_alcanza")?"Aún no llegas a esas recargas.":m.includes("id_invalido")?"Revisa tu ID de Free Fire.":"No se pudo reclamar: "+m,true);return}
@@ -802,6 +824,13 @@ ${on&&left<=5?`<div class="pwarn">⚠️ Tu Premium vence pronto. Escríbenos pa
 async function premBuy(){if(!confirm((me.prem>Date.now()?"¿Renovar":"¿Activar")+" Premium por "+PREM.price+" EDL ("+PREM.days+" días)?"))return;let r;try{r=await sb.rpc("buy_premium")}catch(e){toast("No se pudo activar Premium.",true);return}
 if(r.error){const m=r.error.message;toast(m.includes("saldo")?"Saldo insuficiente. Ve a Wallet para depositar.":m.includes("bloqueada")?"Tu cuenta está bloqueada.":"No se pudo activar Premium: "+m,true);return}
 await loadMe();toast("¡Listo! Ya tienes Premium: 10% menos en todo.");render()}
+
+const hdr=(title,act)=>`<div class="hbar"><div class="hin"><button class="hb" ${act} aria-label="Volver">${ic("back")}</button><h1 class="ti">${title}</h1></div></div>`;
+let SITE=null;
+function countUp(el,to){if(!el)return;const t0=performance.now(),d=1100,f=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e).toLocaleString("es");if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function siteCard(){if(!SITE||Date.now()-SITE.t>6e4)setTimeout(loadSite,0);if(!SITE)return `<div id="siteStats"></div>`;
+return `<div id="siteStats" class="hbar sc"><div class="hin sci"><div class="sl">RECARGAS TOTALES</div><div class="sn ti" id="siteN">${SITE.total.toLocaleString("es")}</div><div class="ss">en toda la historia de la página</div><div class="sh"><span>🔥</span> Hoy <b>${SITE.today.toLocaleString("es")}</b> ${SITE.today===1?"recarga":"recargas"} <i>· se reinicia a las 12 AM</i></div></div></div>`}
+async function loadSite(){if(loadSite.b)return;loadSite.b=1;try{const r=await sb.rpc("get_site_stats");if(!r.error&&r.data){const first=!SITE;SITE={total:+r.data.total||0,today:+r.data.today||0,t:Date.now()};const e=$("siteStats");if(e){e.outerHTML=siteCard();if(first)countUp($("siteN"),SITE.total)}}}catch(e){}loadSite.b=0}
 function toast(t,err){const e=$("toast");e.textContent=t;e.className=err?"err":"";e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",3200)}
 function closeSplash(){const s=$("splash");if(s.classList.contains("open"))return;s.classList.add("open");setTimeout(()=>s.classList.add("out"),1100)}
 (function(){const br=$("br");[["DIAMOND",2.5],["RECHARGE",1.6]].forEach(([w,d0],r)=>{const l=document.createElement("div");if(r)l.className="c";[...w].forEach((ch,i)=>{const s=document.createElement("b");s.textContent=ch;s.style.animationDelay=(d0+i*.09)+"s";l.appendChild(s)});br.appendChild(l)});setTimeout(()=>$("splash").classList.add("go"),1500)})();
@@ -869,7 +898,7 @@ function home(){const R=ranked(),ff=R[0].x,hot=R[0].n>0;
 $("app").innerHTML=`${lbBanner()}<div class="sr">${ic("search")}<input id="q" placeholder="¿Qué juego quieres recargar?" value="${q}"></div>
 <div class="tb"><button data-a="tab" data-v="all" id="tAll">Todos</button><button data-a="tab" data-v="fav" id="tFav">Favoritos</button><span class="cn" id="cnt"></span></div>
 <div class="lst" id="gg"></div>
-${rank()}`;
+${rank()}${siteCard()}`;
 $("q").oninput=e=>{q=e.target.value;grid()};grid()}
 function grid(){const fav=me?me.fav:[];
 const l=G.filter(x=>x.n.toLowerCase().includes(q.toLowerCase())&&(tab==="all"||fav.includes(x.k)));
@@ -893,7 +922,7 @@ const body=payStep===2?`<label class="fl2"><span>Nombre de quien transfiere</spa
 :`<div class="sinst">Transfiere <b>${s.toLocaleString("es")} de saldo</b> desde el ${_e(gph)} a este número:<div class="snum"><b class="ti">${SALDO_NUM}</b><button class="sbtn" data-a="copynum">Copiar</button></div></div>
 <div class="fl2"><span>Captura de la transferencia</span><button class="upl" data-a="proofpick"><span class="upi">${ic("cam")}</span><span><b class="ti">${pf?"Captura lista":"Subir captura"}</b><span class="mut">${pf?"Toca para cambiarla":"Obligatoria"}</span></span></button>${pfu?`<img class="pfv" src="${pfu}" alt="Captura">`:""}<input type="file" id="pff" accept="image/*" hidden></div>
 <button class="big" id="sbtn" data-a="saldosend" disabled>Enviar pedido</button><p class="mut" style="font-size:12px;text-align:center;margin:10px 0 0">Tu pedido quedará en espera hasta que verifiquemos el pago.</p>`;
-$("app").innerHTML=`<button class="back" data-a="payback">${ic("back")}Volver</button>${st}<div class="pn">${sum}${body}</div>`;
+$("app").innerHTML=`${hdr("Pago",'data-a="payback"')}${st}<div class="pn">${sum}${body}</div>`;
 if(payStep===2){const f=()=>{gnm=$("pnm").value;gph=$("pph").value;$("pnext").disabled=!(gnm.trim().length>=2&&/^\d{8,12}$/.test(gph.trim()))};$("pnm").oninput=f;$("pph").oninput=f;f()}
 else{$("pff").onchange=pfFile;$("sbtn").disabled=!pf}}
 let pm="edl",pf=null,pfu="",gid="",gph="",rg=0;const SALDO_NUM="59348187";
@@ -905,7 +934,7 @@ return `<div class="spn"><div class="mut" style="margin-bottom:6px">1 EDL = ${RS
 <div class="fl2"><span>Captura de la transferencia</span><button class="upl" data-a="proofpick"><span class="upi">${ic("cam")}</span><span><b class="ti">${pf?"Captura lista":"Subir captura"}</b><span class="mut">${pf?"Toca para cambiarla":"Obligatoria"}</span></span></button>${pfu?`<img class="pfv" src="${pfu}" alt="Captura">`:""}<input type="file" id="pff" accept="image/*" hidden></div>
 <button class="big" id="sbtn" data-a="saldosend" disabled>Enviar pedido</button><p class="mut" style="font-size:12px;text-align:center;margin:10px 0 0">Tu pedido quedará en espera hasta que verifiquemos el pago.</p></div>`}
 function game(){const x=gk(g);const sal=pm==="saldo";
-$("app").innerHTML=`<button class="back" data-a="nav" data-v="home">${ic("back")}Volver</button>
+$("app").innerHTML=`${hdr("Recargar",'data-a="nav" data-v="home"')}
 <div class="pn"><div style="display:flex;gap:14px;align-items:center;margin-bottom:14px"><div class="art" style="width:92px;height:92px;margin:0;flex:none">${art(x)}</div><h3 class="ti" style="font-size:28px;margin:0">${x.n}</h3></div>
 <div class="vr"><input class="in" id="uid" inputmode="numeric" placeholder="ID de jugador" autocomplete="off" value="${_e(gid)}"><button class="sbtn p" data-a="verify">Verificar</button></div><div class="vres" id="vres"></div>
 <div class="mut" style="margin-bottom:8px">Método de pago</div><div class="pms"><button class="${sal?"":"on"}" data-a="pm" data-v="edl">Créditos EDL</button><button class="${sal?"on":""}" data-a="pm" data-v="saldo">Saldo móvil</button></div>
