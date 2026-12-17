@@ -818,12 +818,12 @@ const WA_NUM="5351417231";
 function premCard(){const on=me.prem>Date.now(),left=on?Math.ceil((me.prem-Date.now())/864e5):0,d=on?new Date(me.prem).toLocaleDateString("es",{day:"numeric",month:"long",year:"numeric"}):"";
 const msg=encodeURIComponent((on?"Hola, quiero renovar mi Premium en Diamond Recharge. ":"Hola, quiero activar el Premium en Diamond Recharge. ")+"Mi correo es "+(me.email||"")+".");
 const wa=`<a class="gbtn wa" href="https://wa.me/${WA_NUM}?text=${msg}" target="_blank" rel="noopener">💬 ${on?"Renovar por WhatsApp":"Activar por WhatsApp"}</a>`;
-return `<div class="premc ${on?"on":""}"><div class="pt"><span class="pcr">👑</span><div><b class="ti">${on?"Premium activo":"Hazte Premium"}</b><div class="mut">${on?"10% menos en todo hasta el "+d+" · te quedan "+left+(left===1?" día":" días"):"10% más barato en créditos y en saldo móvil"}</div></div></div>
+return `<div class="premc ${on?"on":""}"><div class="pt"><span class="pcr">👑</span><div><b class="ti">${on?"Premium activo":"Hazte Premium"}</b><div class="mut">${on?"Precios más bajos hasta el "+d+" · te quedan "+left+(left===1?" día":" días"):"Precios más bajos en cada recarga, en créditos y en saldo móvil"}</div></div></div>
 ${on&&left<=5?`<div class="pwarn">⚠️ Tu Premium vence pronto. Escríbenos para renovarlo antes de que termine.</div>`:""}
 <div class="pinf"><div>⏳ Dura <b>30 días</b></div><div>🔁 <b>No se renueva solo</b>: al vencer vuelves a los precios normales</div><div>💬 Se activa escribiendo por WhatsApp Business al <b>+53 51417231</b></div></div>${wa}</div>`}
 async function premBuy(){if(!confirm((me.prem>Date.now()?"¿Renovar":"¿Activar")+" Premium por "+PREM.price+" EDL ("+PREM.days+" días)?"))return;let r;try{r=await sb.rpc("buy_premium")}catch(e){toast("No se pudo activar Premium.",true);return}
 if(r.error){const m=r.error.message;toast(m.includes("saldo")?"Saldo insuficiente. Ve a Wallet para depositar.":m.includes("bloqueada")?"Tu cuenta está bloqueada.":"No se pudo activar Premium: "+m,true);return}
-await loadMe();toast("¡Listo! Ya tienes Premium: 10% menos en todo.");render()}
+await loadMe();toast("¡Listo! Ya tienes Premium: precios más bajos en todo.");render()}
 
 const hdr=(title,act)=>`<div class="hbar"><div class="hin"><button class="hb" ${act} aria-label="Volver">${ic("back")}</button><h1 class="ti">${title}</h1></div></div>`;
 let SITE=null;
@@ -1002,7 +1002,12 @@ ${premCard()}${rw("trophy","Ranking y recompensas","Sube de nivel y gana premios
 ${rw("x","Cerrar sesión","Salir de tu cuenta","logout")}<p class="mut" style="text-align:center;font-size:11px;margin:14px 0 0">Conectado a ${typeof SUPABASE_URL!=="undefined"?SUPABASE_URL.replace("https://","").split(".")[0]:"demo"}</p>`}
 function lockView(){$("app").innerHTML=`<div class="pn" style="text-align:center"><h3 class="ti">Inicia sesión</h3><p class="mut">Crea tu cuenta para ver tus pedidos, saldo y carrito.</p><button class="big" data-a="open" data-v="reg">Crear cuenta</button></div>`}
 let PREM={price:3,days:30};
-function applyPrem(){const on=!!(me&&me.prem>Date.now());for(const x of G){if(!x.p0)x.p0=x.p.map(r=>r.slice());x.p.forEach((r,i)=>{const b=x.p0[i][1];r[1]=on?Math.round(b*90+1e-9)/100:b})}}
+// Premium: el paquete más pequeño de cada juego baja 6%. Cada paquete más grande baja 0.01 más (PREM_STEP),
+// pero nunca más de 0.10 crédito (PREM_CAP, en centavos) para no vender por debajo del costo.
+const PREM_PCT=0.06,PREM_STEP=1,PREM_CAP=10;
+function applyPrem(){const on=!!(me&&me.prem>Date.now());for(const x of G){if(!x.p0)x.p0=x.p.map(r=>r.slice());
+const ord=x.p0.map((r,i)=>[r[1],i]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]),base=Math.round(Math.round(ord[0][0]*100)*PREM_PCT+1e-9);
+x.p.forEach((r,i)=>{const b=x.p0[i][1];if(!on){r[1]=b;return}const rk=ord.findIndex(o=>o[1]===i),c=Math.round(b*100),d=Math.min(base+rk*PREM_STEP,PREM_CAP);r[1]=(c-d)/100})}}
 function render(){applyPrem();applyTheme(me&&me.theme);applyMaint();drawTop();drawNav();
 if(view==="home")home();else if(view==="game")game();else if(view==="pay"&&me)payView();else if(!me)lockView();else if(view==="cart")cart();else if(view==="orders")orders();else if(view==="wallet")wallet();else if(view==="rank")lbView();else if(view==="admin"&&me.admin)adminView();else profile();scrollTo(0,0)}
 function openM(m){mode=m;setM();$("apass").type="password";$("eyeb").innerHTML=ic("eye");$("aerr").textContent="";$("modal").classList.add("on");setTimeout(()=>{const f=$(mode==="reg"?"aname":"amail");f&&f.focus&&f.focus()},60)}
