@@ -888,9 +888,9 @@ toast(d.message||"No se pudo verificar el pago.",true)}
 async function walletSend(){const n=dsal(),b=$("wbtn");if(!b||b.disabled)return;b.disabled=true;b.classList.add("ld");
 try{if(wm!=="saldo"){await usdtAuto(n);return}const path=me.id+"/"+Date.now()+".jpg";
 const up=await sb.storage.from("proofs").upload(path,pf,{contentType:"image/jpeg"});
-if(up.error){toast("No se pudo subir la captura. Intenta de nuevo.",true);return}
+if(up.error){toast("No se pudo subir la captura: "+(up.error.message||"error"),true);console.error(up.error);return}
 const r=wm==="saldo"?await sb.rpc("request_saldo_deposit",{p_credits:n,p_phone:wph.trim(),p_proof:path}):await sb.rpc("request_usdt_deposit",{p_credits:n,p_hash:wh.trim(),p_proof:path});
-if(r.error){const m=r.error.message;toast(m.includes("minimo")?"El mínimo es 1 crédito.":m.includes("telefono")?"Revisa el número desde el que envías.":m.includes("hash")?"Revisa el hash (o ya fue enviado antes).":m.includes("bloqueada")?"Tu cuenta está bloqueada.":"No se pudo enviar la recarga.",true);return}
+if(r.error){const m=r.error.message;toast(m.includes("minimo")?"El mínimo es 1 crédito.":m.includes("telefono")?"Revisa el número desde el que envías.":m.includes("hash")?"Revisa el hash (o ya fue enviado antes).":m.includes("bloqueada")?"Tu cuenta está bloqueada.":"No se pudo enviar la recarga: "+m,true);console.error(r.error);return}
 pf=null;pfu="";wph="";wh="";wc="";sdep=false;await loadMe();toast("Recarga enviada. Verificaremos tu pago.");otab="dep";view="orders";render()}
 finally{b.disabled=false;b.classList.remove("ld")}}
 const frm=x=>`${x.u} · desde ${edl("ex")}${money(Math.min(...x.p.map(p=>p[1])))}`;
@@ -948,7 +948,7 @@ function pfFile(e){const f=e.target.files&&e.target.files[0];if(!f)return;const 
 async function saldoSend(){const x=gk(g),p=x.p[pk],b=$("sbtn");if(!b||b.disabled)return;b.disabled=true;b.classList.add("ld");
 try{const path=me.id+"/"+Date.now()+".jpg";
 const up=await sb.storage.from("proofs").upload(path,pf,{contentType:"image/jpeg"});
-if(up.error){toast("No se pudo subir la captura. Intenta de nuevo.",true);return}
+if(up.error){toast("No se pudo subir la captura: "+(up.error.message||"error"),true);console.error(up.error);return}
 const {error}=await sb.rpc("place_saldo_order",{p_k:x.k,p_id:gid.trim(),p_q:p[0],p_phone:gph.trim(),p_proof:path,p_name:(gnm||me.name).trim()});
 if(error){const m=error.message;toast(m.includes("agotado")?"Este artículo está agotado.":m.includes("mantenimiento")?"La página está en mantenimiento.":m.includes("bloqueada")?"Tu cuenta está bloqueada.":m.includes("telefono")?"Revisa el número desde el que envías.":m.includes("id_invalido")?"Revisa el ID del jugador.":"No se pudo enviar el pedido: "+m,true);console.error(error);return}
 const po={k:x.k,q:p[0],u:x.u,id:gid.trim(),pm:"saldo",pa:saldoOf(p[1]),usd:p[1]};pf=null;pfu="";gph="";gnm="";payStep=2;pm="edl";pendScreen(po);await loadMe();otab="buy";ofil="all";view="orders";render()}
