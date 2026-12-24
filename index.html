@@ -696,7 +696,7 @@ const CONF="Tu proyecto de Supabase todavía pide confirmar el correo. Apaga Con
 const ADDR="0xd40E216613764E3F7f1D7fa486a326BF30C3eaE4";
 const mono=n=>n.split(" ").map(w=>w[0]).join("").slice(0,3).toUpperCase();
 const G=[
-{k:"ff",n:"Free Fire",c:["#f59e0b","#7c2d12"],u:"Diamantes",tabs:[["d","Diamantes"],["o","Ofertas especiales","","Elige tu oferta"],["p","Pase de nivel","","Elige tu pase"]],notes:{p:"🇺🇸 Solo para cuentas de Estados Unidos (servidor de Norteamérica). Lo comprobamos al verificar tu ID."},p:[[110,0.96,0,0,null,"d"],[341,2.69,0,0,null,"d"],[572,4.36,0,0,null,"d"],[1166,8.24,0,0,null,"d"],[2398,16.18,0,0,null,"d"],[6160,41.04,0,0,null,"d"],[90001,2.48,0,0,"Membresía Semanal","o"],[90002,4.31,0,0,"Booyah Pass","o"],[90003,11.53,0,0,"Membresía Mensual","o"],[91006,0.4,0,0,"Pase de Nivel 6","p"],[91010,0.57,0,0,"Pase de Nivel 10","p"],[91015,0.57,0,0,"Pase de Nivel 15","p"],[91020,0.57,0,0,"Pase de Nivel 20","p"],[91025,0.57,0,0,"Pase de Nivel 25","p"],[91030,0.88,0,0,"Pase de Nivel 30","p"]]},
+{k:"ff",n:"Free Fire",c:["#f59e0b","#7c2d12"],u:"Diamantes",tabs:[["d","Diamantes"],["o","Ofertas especiales","","Elige tu oferta"],["p","Pase de nivel","","Elige tu pase"]],notes:{p:"🇺🇸 Solo para cuentas de Estados Unidos (servidor de Norteamérica). Lo comprobamos al verificar tu ID."},p:[[110,0.96,0,0,null,"d"],[341,2.69,0,0,null,"d"],[572,4.36,0,0,null,"d"],[1166,8.24,0,0,null,"d"],[2398,16.18,0,0,null,"d"],[6160,41.04,0,0,null,"d"],[90001,2.08,0,0,"Membresía Semanal","o"],[90002,2.82,0,0,"Booyah Pass","o"],[90003,8.68,0,0,"Membresía Mensual","o"],[91006,0.4,0,0,"Pase de Nivel 6","p"],[91010,0.57,0,0,"Pase de Nivel 10","p"],[91015,0.57,0,0,"Pase de Nivel 15","p"],[91020,0.57,0,0,"Pase de Nivel 20","p"],[91025,0.57,0,0,"Pase de Nivel 25","p"],[91030,0.88,0,0,"Pase de Nivel 30","p"]]},
 {k:"bs",n:"Blood Strike",pos:"50% 50%",c:["#ef4444","#3b0a0a"],u:"BC",p:[[105,0.95],[320,2.88],[540,4.77],[1100,9.42],[2260,18.78],[5800,46.86]]},
 {k:"ml",n:"Mobile Legends",pos:"50% 50%",c:["#a855f7","#2e1065"],u:"Diamantes",p:[[55,0.97,50],[172,2.77,156],[275,4.26,250],[565,8.65,500],[706,10.59,625],[2195,31.85,1860],[3688,53.08,3099]]},
 {k:"ab",n:"Arena Breakout",pos:"50% 50%",c:["#a38b5f","#2a2316"],u:"Bonds",p:[[66,1.02],[335,4.73],[675,9.39],[1690,23.3],[3400,46.57],[6820,92.89]]},
@@ -722,7 +722,13 @@ function art(x){if(IMG[x.k])return `<img class="ar" src="${IMG[x.k]}" style="obj
 const dg=c=>`<svg class="dg" viewBox="0 0 150 120"><use href="#edl" x="50" y="8" width="80" height="80"/><use href="#edl" x="10" y="58" width="44" height="44"/><use href="#edl" x="104" y="68" width="36" height="36"/><use href="#edl" x="84" y="2" width="26" height="26"/></svg>`;
 let view="home",g=null,pk=null,tab="all",q="",mode="reg",me=null,bn=0,otab="buy",ofil="all",sdep=false;
 const SUPABASE_URL="https://ndteiwirbkbpfqeeoyev.supabase.co",SUPABASE_KEY="sb_publishable_q6wL-K6UVXBJb38Eb01ApA_XvkcwhLt";
-const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{storageKey:"dr-main-auth",persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+// La sesión SOLO se borra cuando tú tocas "Cerrar sesión" (o si el servidor la anula de verdad).
+let allowAuthRemove=false,rlUntil=0;
+const authStore={getItem:k=>{try{return localStorage.getItem(k)}catch(e){return null}},setItem:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},removeItem:k=>{if(allowAuthRemove){try{localStorage.removeItem(k)}catch(e){}}}};
+const hasStored=()=>{try{return !!localStorage.getItem("dr-main-auth")}catch(e){return false}};
+// Si Supabase limita las renovaciones (429), esperamos 30 s antes de volver a intentar para no empeorarlo.
+const smartFetch=async(url,opt)=>{const u=String(url);if(u.indexOf("grant_type=refresh_token")>-1){if(Date.now()<rlUntil)return new Response(JSON.stringify({code:"over_request_rate_limit",message:"Request rate limit reached"}),{status:429,headers:{"Content-Type":"application/json"}});const r=await fetch(url,opt);if(r.status===429)rlUntil=Date.now()+30000;return r}return fetch(url,opt)};
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{global:{fetch:smartFetch},auth:{storage:authStore,storageKey:"dr-main-auth",persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
 let manualOut=false;
 (function(){if(!/[?&]diag/.test(location.search))return;const log=[];const box=document.createElement("pre");box.style.cssText="position:fixed;left:0;right:0;bottom:0;max-height:45vh;overflow:auto;z-index:200;margin:0;padding:10px;background:rgba(0,0,0,.88);color:#9dffc0;font:11px/1.35 monospace;white-space:pre-wrap";document.body.appendChild(box);
 const t=()=>new Date().toLocaleTimeString();
@@ -737,10 +743,17 @@ setInterval(draw,2000);draw()})();
 let adm=null,aq="";
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function save(){if(!me)return;try{localStorage.setItem("dr_cart_"+me.id,JSON.stringify(me.cart))}catch(e){}}
-async function loadMe(){let user=null;try{const r=await sb.auth.getSession();user=r&&r.data&&r.data.session?r.data.session.user:null}catch(e){if(me)return}if(!user){me=null;return}
-let p,o,d,f,nt,nr;try{[p,o,d,f,nt,nr]=await Promise.all([sb.from("profiles").select("*").eq("id",user.id).single(),sb.from("orders").select("*").eq("user_id",user.id).order("created_at",{ascending:false}),sb.from("deposits").select("*").eq("user_id",user.id).order("created_at",{ascending:false}),sb.from("favorites").select("game_key").eq("user_id",user.id),sb.from("notifications").select("*").order("created_at",{ascending:false}).limit(30),sb.from("notif_reads").select("notif_id").eq("user_id",user.id)])}catch(e){if(me)return;me=null;return}
-if(p.error||!p.data){if(me&&!(p.error&&p.error.code==="PGRST116"))return;me=null;return}
-if(p.data.banned){manualOut=true;await sb.auth.signOut();me=null;toast("Tu cuenta fue bloqueada por el administrador.",true);return}
+let _tries=0;
+function retryMe(){if(_tries++>=10)return;setTimeout(()=>{loadMe().then(()=>{if(me){_tries=0;render()}})},5000)}
+async function loadMe(){let user=null,gerr=null;try{const r=await sb.auth.getSession();user=r&&r.data&&r.data.session?r.data.session.user:null;gerr=r&&r.error}catch(e){gerr=e}
+if(!user){const msg=String((gerr&&(gerr.message||gerr.code))||"");const dead=/invalid.*refresh|refresh.*not.*found|already.*used|revoked/i.test(msg);
+if(!dead&&!manualOut&&hasStored()){if(!me)retryMe();return}
+if(dead){allowAuthRemove=true;try{await sb.auth.signOut({scope:"local"})}catch(e){}allowAuthRemove=false}
+me=null;return}
+let p,o,d,f,nt,nr;try{[p,o,d,f,nt,nr]=await Promise.all([sb.from("profiles").select("*").eq("id",user.id).single(),sb.from("orders").select("*").eq("user_id",user.id).order("created_at",{ascending:false}),sb.from("deposits").select("*").eq("user_id",user.id).order("created_at",{ascending:false}),sb.from("favorites").select("game_key").eq("user_id",user.id),sb.from("notifications").select("*").order("created_at",{ascending:false}).limit(30),sb.from("notif_reads").select("notif_id").eq("user_id",user.id)])}catch(e){if(me)return;if(hasStored()){retryMe();return}me=null;return}
+if(p.error||!p.data){if(me)return;if(hasStored()&&_tries<10){retryMe();return}me=null;return}
+manualOut=false;_tries=0;
+if(p.data.banned){manualOut=true;allowAuthRemove=true;await sb.auth.signOut();allowAuthRemove=false;me=null;toast("Tu cuenta fue bloqueada por el administrador.",true);return}
 let cart=[];try{cart=JSON.parse(localStorage.getItem("dr_cart_"+user.id)||"[]")}catch(e){}
 const rs=new Set((nr.data||[]).map(x=>x.notif_id));
 me={id:user.id,email:p.data.email,name:p.data.name||"Jugador",avatar:p.data.avatar||"",theme:p.data.theme||"green",bal:+p.data.balance,admin:p.data.is_admin,prem:p.data.premium_until?Date.parse(p.data.premium_until):0,cart,fav:(f.data||[]).map(x=>x.game_key),orders:(o.data||[]).map(x=>({k:x.game_key,g:x.game_name,id:x.player_id,q:x.qty,u:x.unit,usd:+x.price,t:Date.parse(x.created_at),st:x.status==="done"?"done":x.status==="cancelled"?"cancel":x.status==="review"?"review":"run",pm:x.pay_method,pa:x.pay_amount,rf:x.refunded,oid:x.id,nm:x.player_name||x.nick||x.account_name||x.name||"",ut:x.delivered_at?Date.parse(x.delivered_at):(x.updated_at?Date.parse(x.updated_at):0)})),notifs:(nt.data||[]).map(x=>({id:x.id,t:x.title,b:x.body,at:Date.parse(x.created_at),read:rs.has(x.id)})),deps:(d.data||[]).map(x=>({a:+x.amount,h:x.tx_hash,t:Date.parse(x.created_at),s:x.status,m:x.method,sa:x.saldo}))}}
@@ -1113,7 +1126,7 @@ case"adc":$("avm").classList.remove("on");await admDo("admin_credit_deposit",{p_
 case"aod":await admDo("admin_set_order",{p_order:v,p_status:"done"},"Pedido entregado");break;
 case"aadj":{const n=parseFloat(prompt("EDL a dar (usa signo − para quitar):"));if(!n)return;await admDo("admin_adjust_balance",{p_user:v,p_amount:n},"Saldo actualizado");break}
 case"aban":{const u=adm.u.find(x=>x.id===v);if(!u||!confirm((u.banned?"¿Reactivar a ":"¿Expulsar a ")+u.name+"?"))return;await admDo("admin_set_ban",{p_user:v,p_banned:!u.banned},u.banned?"Cuenta reactivada":"Cuenta expulsada");break}
-case"logout":manualOut=true;await sb.auth.signOut();me=null;adm=null;view="home";render();break}}
+case"logout":manualOut=true;allowAuthRemove=true;try{await sb.auth.signOut()}catch(e){}allowAuthRemove=false;me=null;adm=null;view="home";render();break}}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-a]");if(!t)return;e.stopPropagation();act(t.dataset.a,t.dataset.v)});
 boot();render();$("lgm").src=LOGOG;$("eyeb").innerHTML=ic("eye");$("mtimg").src=MTIMG;
 $("apass").addEventListener("input",()=>{const v=$("apass").value;let s=0;if(v.length>=6)s++;if(v.length>=10)s++;if(/[A-Z]/.test(v)&&/[a-z]/.test(v))s++;if(/\d/.test(v)&&/[^A-Za-z0-9]/.test(v))s++;$("sm").dataset.s=v?s:0;$("smt").textContent=v?["","Débil","Aceptable","Buena","Fuerte"][s]:"Mínimo 6 caracteres"});
